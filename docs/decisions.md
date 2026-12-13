@@ -19,3 +19,21 @@
 | DR-11 | Claude model per customer feature, free-form customer chat in v1, loyalty rules, analytics/consent, delivery buffers and weather-to-promotion mapping | OPEN | D9–D13 |
 | DR-12 | **Payments:** out of scope for the prototype; orders are recorded without card payment. | OPEN (assumption until owner confirms) | — |
 | DR-13 | **Scope of this stage:** no application code, no subscriptions; agent interviews are run by the owner in a new session. | DECIDED (owner) | — |
+
+## Conflicts found while building the team (2026-12-13), for the orchestrator to route
+
+The experts raised these while writing their knowledge folders. Each needs either an owner decision or a fix to the research before building starts. Until then nothing is changed silently.
+
+| ID | Conflict | Proposed resolution | Who |
+|---|---|---|---|
+| C-01 | `docs/07-architecture.md` names roles customer/staff/admin; DR-03 uses `profiles.role` = `user` / `super_admin`. A separate `user_roles` table is also an option. | Keep DR-03 for v1; update docs/07. | Owner, then Theo + Dax |
+| C-02 | docs/07 and docs/09 show the Supabase **secret** key inside Functions; DR-03 says publishable key only. | Use publishable key + the user's JWT + RLS; where privileged writes are unavoidable, use `security definer` SQL functions. | Owner, then Ingrid + Dax |
+| C-03 | docs/07 uses the deprecated `anon` / `service_role` key names. | Rename to publishable / secret in docs/07. | Dax (doc fix) |
+| C-04 | docs/04 shows the `x-api-key` header; current Claude docs used by the team also list `Authorization: Bearer` and a newer `anthropic-version`. | Re-check the official docs when building; follow the SDK. | Atlas |
+| C-05 | DR-05 (Approve commits straight to main, as in the guide) vs the research recommendation of a pull request. | Keep DR-05 (guide); PR flow remains an optional upgrade. | Owner |
+| C-06 | DR-02 Netlify Free vs the Personal plan suggested in docs/03 (about 20 Approve redeploys/month on Free). | Stay on Free; watch credits. | Owner |
+| C-07 | Weather rule "wind over 30 mph" would fire all evening on gusty days (gusts of 34–37 mph seen in the fixture). | Use sustained wind, not gusts, or raise the threshold; owner to choose. | Owner, then Skye |
+| C-08 | Store coordinates (26.3587, -80.0831) are a placeholder. | Owner to give the real store location. | Owner |
+| C-09 | Brand colours, logo/icon and final palette. Sable's tested tokens are a proposal. | Owner to approve. | Owner, then Sable |
+| C-10 | Agents page as its own tab vs inside Account; passwordless sign-in option. | Owner to choose. | Owner, then Wren |
+| C-11 | SMTP provider, Anthropic spend-limit amount, path allow-list (DR-10), frontend stack (DR-08), CSP `connect-src` and geolocation permission, loyalty rules, churn window, analytics consent, CI performance budgets. | See DR-04, DR-07, DR-08, DR-10, DR-11. | Owner |
