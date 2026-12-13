@@ -1,4 +1,4 @@
-// Run: node --test knowledge/agent-console-engineer/examples/
+// Run from the repo root: node --test 'knowledge/agent-console-engineer/examples/**/*.test.mjs'
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { commitFiles, checkPath, PathPolicyError, StaleBaseError, GitHubError, API_VERSION } from './atomic-commit.mjs';
