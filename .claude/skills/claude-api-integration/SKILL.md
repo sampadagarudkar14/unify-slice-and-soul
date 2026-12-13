@@ -1,7 +1,7 @@
 ---
 name: claude-api-integration
-description: How Unify calls the Claude API from Netlify Functions. Use when writing or reviewing any Claude call (recommendations, Agents-page chat, insights): model alias mapping, streaming, strict tool use, max_tokens and effort, token budgets, spend limits, error handling and prompt-injection defences.
-when_to_use: "call Claude", "Anthropic SDK", "model ID", "stream the reply", "propose_change tool", "token budget", "spend limit", "429".
+description: 'How Unify calls the Claude API from Netlify Functions. Use when writing or reviewing any Claude call (recommendations, Agents-page chat, insights): model alias mapping, streaming, strict tool use, max_tokens and effort, token budgets, spend limits, error handling and prompt-injection defences.'
+when_to_use: '"call Claude", "Anthropic SDK", "model ID", "stream the reply", "propose_change tool", "token budget", "spend limit", "429".'
 ---
 
 # Claude API integration

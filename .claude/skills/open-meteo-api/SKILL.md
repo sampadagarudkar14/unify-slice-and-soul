@@ -1,7 +1,7 @@
 ---
 name: open-meteo-api
-description: How Unify calls the Open-Meteo weather API. Use when fetching forecasts, choosing variables or units, mapping WMO weather codes, caching weather, showing attribution, or building weather-aware delivery ETAs and menu suggestions.
-when_to_use: "weather", "forecast", "rain delay", "ETA buffer", "weather promo", "Open-Meteo", "WMO code".
+description: 'How Unify calls the Open-Meteo weather API. Use when fetching forecasts, choosing variables or units, mapping WMO weather codes, caching weather, showing attribution, or building weather-aware delivery ETAs and menu suggestions.'
+when_to_use: '"weather", "forecast", "rain delay", "ETA buffer", "weather promo", "Open-Meteo", "WMO code".'
 ---
 
 # Open-Meteo API at Unify

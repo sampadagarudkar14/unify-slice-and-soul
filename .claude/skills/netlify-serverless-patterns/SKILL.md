@@ -1,7 +1,7 @@
 ---
 name: netlify-serverless-patterns
-description: How Unify writes and configures Netlify Functions and netlify.toml. Use when creating a function, choosing sync/streaming/background/scheduled mode, setting environment variables or secrets, using Blobs, rate limits, headers, or reasoning about deploys and Free-plan credits.
-when_to_use: "Netlify function", "netlify.toml", "env var", "timeout", "Blobs", "rateLimit", "deploy credits", "redeploy".
+description: 'How Unify writes and configures Netlify Functions and netlify.toml. Use when creating a function, choosing sync/streaming/background/scheduled mode, setting environment variables or secrets, using Blobs, rate limits, headers, or reasoning about deploys and Free-plan credits.'
+when_to_use: '"Netlify function", "netlify.toml", "env var", "timeout", "Blobs", "rateLimit", "deploy credits", "redeploy".'
 ---
 
 # Netlify serverless patterns

@@ -1,7 +1,7 @@
 ---
 name: github-commit-flow
-description: How the Agents page writes approved changes to GitHub. Use when building or reviewing the Approve → commit to main → Netlify redeploy flow, the fine-grained token, Contents API or Git Data API calls, base-SHA checks, or the path allow/deny list.
-when_to_use: "Approve button", "commit from a function", "GitHub API", "sha conflict", "atomic multi-file commit", "GITHUB_TOKEN".
+description: 'How the Agents page writes approved changes to GitHub. Use when building or reviewing the Approve → commit to main → Netlify redeploy flow, the fine-grained token, Contents API or Git Data API calls, base-SHA checks, or the path allow/deny list.'
+when_to_use: '"Approve button", "commit from a function", "GitHub API", "sha conflict", "atomic multi-file commit", "GITHUB_TOKEN".'
 ---
 
 # GitHub commit flow

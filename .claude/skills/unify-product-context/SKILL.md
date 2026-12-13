@@ -1,7 +1,7 @@
 ---
 name: unify-product-context
-description: Unify product context for Slice & Soul. Use when planning, designing, prioritising or judging any feature, so the work matches the concept, users, feature list, business objectives, KPIs, recorded decisions and scope limits.
-when_to_use: Questions like "what is Unify", "who is this for", "is this in scope", "which objective does this serve", "what did the owner decide".
+description: 'Unify product context for Slice & Soul. Use when planning, designing, prioritising or judging any feature, so the work matches the concept, users, feature list, business objectives, KPIs, recorded decisions and scope limits.'
+when_to_use: 'Questions like "what is Unify", "who is this for", "is this in scope", "which objective does this serve", "what did the owner decide".'
 ---
 
 # Unify product context

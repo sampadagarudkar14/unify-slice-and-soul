@@ -1,7 +1,7 @@
 ---
 name: team-workflow
-description: How the Unify agent team works together. Use when planning or running multi-agent work, handing off results, arranging peer reviews, formatting an expert's answer, or escalating a decision to the owner through the orchestrator.
-when_to_use: Planning waves, "who reviews this", "how do I hand this off", "what goes in my final answer", "should I ask the owner".
+description: 'How the Unify agent team works together. Use when planning or running multi-agent work, handing off results, arranging peer reviews, formatting an expert''s answer, or escalating a decision to the owner through the orchestrator.'
+when_to_use: 'Planning waves, "who reviews this", "how do I hand this off", "what goes in my final answer", "should I ask the owner".'
 ---
 
 # Team workflow

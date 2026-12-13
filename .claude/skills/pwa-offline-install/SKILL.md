@@ -1,7 +1,7 @@
 ---
 name: pwa-offline-install
-description: How Unify is installable and works offline. Use when writing the web app manifest, icons, service worker, cache rules, offline fallback page, update banner, or install prompts and instructions for iPhone and Android.
-when_to_use: "manifest", "service worker", "offline", "cache", "Add to Home Screen", "install button", "push notifications".
+description: 'How Unify is installable and works offline. Use when writing the web app manifest, icons, service worker, cache rules, offline fallback page, update banner, or install prompts and instructions for iPhone and Android.'
+when_to_use: '"manifest", "service worker", "offline", "cache", "Add to Home Screen", "install button", "push notifications".'
 ---
 
 # PWA: install and offline

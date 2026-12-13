@@ -1,7 +1,7 @@
 ---
 name: agent-authoring
-description: How Unify writes Claude Code subagents, skills and knowledge folders. Use when creating, editing or auditing anything in .claude/agents/, .claude/skills/ or knowledge/, so frontmatter, required body sections and folder layout follow the official docs and pass the validator.
-when_to_use: "Add a new expert", "write a skill", "fix this agent file", "audit the team", "why isn't my agent loading".
+description: 'How Unify writes Claude Code subagents, skills and knowledge folders. Use when creating, editing or auditing anything in .claude/agents/, .claude/skills/ or knowledge/, so frontmatter, required body sections and folder layout follow the official docs and pass the validator.'
+when_to_use: '"Add a new expert", "write a skill", "fix this agent file", "audit the team", "why isn''t my agent loading".'
 ---
 
 # Agent authoring
