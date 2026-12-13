@@ -3,7 +3,7 @@
 **Unify** is a planned AI-powered, mobile-friendly Progressive Web App for the pizza business **Slice & Soul**, deployed on Netlify.
 *Tagline: Connecting customers, businesses and AI.*
 
-This folder is the **Stage 1 (Research)** output. Each topic was researched against official documentation, with research tasks run in parallel. Retrieval date for all sources: **2026-12-13**. No application code or agent team has been created yet. These documents are the knowledge base for the specialized AI agent team in the next stage.
+This folder holds the research (Stage 1) and the agent-team documentation (Stage 2). Each topic was researched against official documentation, with research tasks run in parallel. Retrieval date for all sources: **2026-12-13**. The agent team itself lives in `.claude/agents/`, `.claude/skills/` and `knowledge/`. No application code has been written yet.
 
 ## How to read these documents
 Every topic file uses the same sections: Summary → Verified facts → Practical application (proposed) → Architecture recommendations → Technical limitations → Risks → Decisions requiring owner approval → Sources (with retrieval dates).
@@ -19,7 +19,7 @@ Every topic file uses the same sections: Summary → Verified facts → Practica
 
 | # | Topic | File | Key finding |
 |---|---|---|---|
-| 00 | Methodology & proposed agent team | [00-methodology-agent-team.md](00-methodology-agent-team.md) | Professor's source **not found online**. Fallback process based on official Claude Code subagent docs; 11 candidate roles proposed (not created) |
+| 00 | Methodology (professor's guide) + requirement checklist | [00-methodology-agent-team.md](00-methodology-agent-team.md) | Aligned to the professor's guide *Build any web or mobile app with your own AI agent team*; 26-item checklist |
 | 01 | Open-Meteo weather API | [01-open-meteo-weather-api.md](01-open-meteo-weather-api.md) | Live test OK. Free tier is **non-commercial only**, so production needs API Standard ($29/month). CC BY 4.0 attribution required |
 | 02 | PWA (MDN): manifest, service worker, offline, install | [02-pwa-mdn.md](02-pwa-mdn.md) | Allow-list caching; never cache auth, orders or AI. iOS push only for apps added to the Home Screen |
 | 03 | Netlify platform | [03-netlify-platform.md](03-netlify-platform.md) | Functions 60 s, background 15 min; Blobs eventually consistent; credit-based pricing (15 credits per production deploy) |
@@ -31,6 +31,11 @@ Every topic file uses the same sections: Summary → Verified facts → Practica
 | 09 | Security | [09-security.md](09-security.md) | Server-side auth, path allow/deny lists, rate and spend limits, secrets, OWASP (web + LLM) threat table |
 | 10 | Accessibility, performance, testing, retention analytics | [10-accessibility-performance-testing-analytics.md](10-accessibility-performance-testing-analytics.md) | WCAG 2.2 AA; Core Web Vitals thresholds; Vitest + Playwright + axe; cohort/RFM/CLV metrics |
 | 11 | Business model & impact | [11-business-model.md](11-business-model.md) | Marketplace commissions 15–30% (verified); KPI formulas; illustrative direct-ordering savings (assumption) |
+| — | Expert roster (guide step 6) | [expert-roster.md](expert-roster.md) | 13 agents and 15 shared skills |
+| — | Decision records (guide step 7) | [decisions.md](decisions.md) | DR-01…DR-13: decided, adopted from the guide, or open |
+| — | Agent brains (guide step 9) | [agent-brains.md](agent-brains.md) | Model, name, personality and reason for every agent |
+| — | Agent interviews (guide step 10) | [agent-interviews.md](agent-interviews.md) | Script for the owner; to be run in a new session |
+| — | Team validation | [team-validation.md](team-validation.md) | Structure checks, agent-discovery test, limitations |
 | 12 | **Consolidated recommendations, risks, decisions & next steps** | [12-decisions-risks-and-next-steps.md](12-decisions-risks-and-next-steps.md) | Start here for the decisions that need owner approval (D1–D15) |
 
 ## API verification results (summary)

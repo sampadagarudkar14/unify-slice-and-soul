@@ -1,180 +1,104 @@
-# 00 — Methodology: "Build Any App With Your Own AI Agent Team"
+# 00 — Methodology: *Build any web or mobile app with your own AI agent team*
 
-> Project: **Unify** — AI-powered mobile PWA for **Slice & Soul** (FAU final project)
-> Stage: **RESEARCH ONLY** — this document proposes an agent team; it does **not** create any files in `.claude/agents/`.
-> Retrieval date for all sources: **2026-12-13**
+> Project: **Unify** for **Slice & Soul**. *Tagline: Connecting customers, businesses and AI.*
+> Primary source: the professor's guide *Build any web or mobile app with your own AI agent team*, supplied by the owner on 2026-12-13. Worked example in the guide: **Beach Day** ([live app](https://beachday-agents.netlify.app/), [source](https://github.com/fenago/BeachDay)).
+> This document **replaces** the earlier fallback methodology, which was written before the guide was available. The earlier version is in git history (commit `db65569`).
 
-Labels used:
+## 1. The recipe (as stated in the guide)
+> "A repeatable recipe: pick an idea and an API, have Claude research it, design a team of expert agents, give each one skills, a knowledge folder and the right brain, talk to them about the architecture, then ask one orchestrator to build the app together. The finished app even has an Agents page where you keep talking to your team, and they change the live app for you."
 
-| Label | Meaning |
-|---|---|
-| **VERIFIED FACT** | Stated on an official or credible page retrieved on 2026-12-13; link inline. |
-| **PROPOSED** | Our interpretation or design proposal; not from the professor's source. |
-| **ASSUMPTION** | Unverified premise that the instructor or owner should confirm. |
+Pipeline: **1 Idea + API** (mcp-api directory) → **2 Research** (`docs/`) → **3 Agent team** (skills · brains) → **4 Talk to them** (architecture) → **5 Build app** (orchestrator) → **6 Live app + Agents page**.
 
----
-
-## 1. Summary
-
-- **Source NOT found.** Web searches on 2026-12-13 for the exact phrase *"Build Any App With Your Own AI Agent Team"* and close variants ("build any app" + "AI agent team"; "your own AI agent team" + Claude Code; "build your own AI agent team") returned **no matching course page, article, video or GitHub repository** attributable to the professor. Results were only unrelated social-media posts, generic YouTube videos and vendor blogs with similar wording.
-- Therefore this document gives a **PROPOSED interpretation** of the methodology, grounded in **official Claude Code subagent documentation** and **Anthropic's "Building effective agents"** guidance.
-- **VERIFIED FACT:** Claude Code subagents are Markdown files with YAML frontmatter stored in `.claude/agents/` (project) or `~/.claude/agents/` (user); each runs in its own context window with its own system prompt, tool access and model ([Claude Code docs — subagents](https://code.claude.com/docs/en/sub-agents)).
-- Proposed lifecycle: **Research → Define agent team → Plan → Build incrementally → Test → Review → Deploy → Iterate.** The current deliverable (docs/00–11) completes the Research stage.
-- Eleven candidate agent roles are proposed for the **next** stage, each with model tier, personality, tool scope and knowledge sources mapped to `docs/01–11`.
-- The instructor should confirm or supply the actual methodology so this interpretation can be corrected.
-
----
-
-## 2. Verified facts (inline source links)
-
-### 2.1 Search for the professor's source
-
-| Query tried (2026-12-13) | Result |
-|---|---|
-| `"Build Any App With Your Own AI Agent Team"` (exact) | No web results |
-| `"Build Any App" "AI Agent Team" Claude Code subagents course` | One unrelated podcast index page |
-| `build any app with your own AI agent team` | Generic results (MindStudio, Zapier, YouTube "How to Build Your Own AI Agent Team From Scratch"); none matching the title or an FAU course |
-| `"your own AI agent team" Claude Code .claude/agents build app professor` | Social posts and vendor blogs using similar phrasing; none matching |
-
-- **VERIFIED FACT (negative):** No public source for the exact title was found with the tools available. It may be a private course module (e.g., Canvas), a lecture, or a recently published video not yet indexed.
-
-### 2.2 Official Claude Code subagent guidance
-
-From [Create custom subagents — Claude Code Docs](https://code.claude.com/docs/en/sub-agents):
-
-- **VERIFIED FACT:** "Subagents are specialized AI assistants that handle specific types of tasks… Each subagent runs in its own context window with a custom system prompt, specific tool access, and your permission rules."
-- **VERIFIED FACT:** Stated benefits: preserve context, enforce constraints by limiting tools, reuse configurations, specialize behavior, and control costs "by routing tasks to faster, lower-cost models like Haiku."
-- **VERIFIED FACT:** "Claude uses each subagent's description to decide when to delegate tasks" — keep descriptions short; put detail in the system prompt. Combined descriptions over 15,000 tokens trigger a startup warning.
-- **VERIFIED FACT:** Project subagents live in `.claude/agents/` and should be checked into version control "so your team can use and improve them collaboratively." User subagents live in `~/.claude/agents/`.
-- **VERIFIED FACT:** Only `name` and `description` frontmatter fields are required; optional fields include `tools`, `disallowedTools`, `model`, `permissionMode`, `mcpServers`, `hooks`, `maxTurns`, `skills`, `memory`, `effort`, `background`, `isolation`.
-- **VERIFIED FACT:** `model` accepts aliases (`sonnet`, `opus`, `haiku`, `fable`), a full model ID, or `inherit`.
-- **VERIFIED FACT:** A `memory` scope of `project` stores agent knowledge in `.claude/agent-memory/<agent>/` and is "the recommended default scope."
-- **VERIFIED FACT:** Claude Code also offers **agent teams** (coordinated sessions Claude spawns and supervises) and subagent definitions can be reused as teammates ([agent teams](https://code.claude.com/docs/en/agent-teams), linked from the subagents page).
-- **VERIFIED FACT:** A read-only reviewer can be enforced by omitting write tools (e.g., `tools: Read, Glob, Grep`), as in the docs' `code-reviewer` example.
-
-### 2.3 Anthropic agent design guidance
-
-From [Building effective agents — Anthropic](https://www.anthropic.com/research/building-effective-agents):
-
-- **VERIFIED FACT:** *Orchestrator-workers*: "a central LLM dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results"; well-suited to coding tasks that change multiple files.
-- **VERIFIED FACT:** *Evaluator-optimizer*: "one LLM call generates a response while another provides evaluation and feedback in a loop"; effective when there are clear evaluation criteria.
-- **VERIFIED FACT:** Anthropic frames the guiding idea as finding the simplest solution possible and only increasing complexity when needed (as summarised in [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)).
-
----
-
-## 3. Proposed approach
-
-### 3.1 Proposed lifecycle (interpretation, PROPOSED)
-
-| # | Stage | Goal | Output | Main agents (Section 3.2) | Gate |
-|---|---|---|---|---|---|
-| 1 | Research | Gather verified facts on APIs, platforms, business | `docs/00–11` (this set) | Main session + research subagents | Owner/instructor review |
-| 2 | Define agent team | Write `.claude/agents/*.md` with narrow roles | Agent files + `CLAUDE.md` | Main session | Owner approves roster |
-| 3 | Plan | Architecture, data model, backlog, acceptance criteria | Plan doc, issues | product-analyst, architect roles | Owner approves plan |
-| 4 | Build incrementally | Small vertical slices (menu → cart → auth → orders → loyalty → AI → weather → console) | PRs per slice | frontend, api, data, ai engineers | Each slice tested |
-| 5 | Test | Unit, integration, accessibility, performance | Test reports | qa-test-engineer, ux-accessibility | Thresholds met |
-| 6 | Review | Security and code review (read-only agents) | Review findings | security-reviewer, code review | No high-severity issues |
-| 7 | Deploy | Netlify preview → production | Deployed PWA | devops-netlify | Owner approves release |
-| 8 | Iterate | Measure KPIs, refine | KPI report, backlog | growth-retention, weather-ops | Monthly review |
-
-Pattern mapping (PROPOSED): the main Claude Code session acts as the **orchestrator**; builder agents are **workers**; reviewer/QA agents form an **evaluator-optimizer** loop with builders. A human (student team / owner) has final approval at every gate.
-
-### 3.2 Candidate agent roles for the NEXT stage (PROPOSED — do not create yet)
-
-Model tier guidance (PROPOSED): **opus** for reasoning-heavy design/review; **sonnet** for most implementation; **haiku** for narrow, high-volume or lookup tasks. Exact choices are an owner/instructor decision (cost vs quality).
-
-| # | Proposed `name` | Model tier | Personality | Tool scope (proposed) | Knowledge sources |
-|---|---|---|---|---|---|
-| 1 | `product-business-analyst` | opus | Skeptical, metrics-first; insists on labelling facts vs assumptions | Read, Grep, Glob, WebSearch | `11-business-model.md`, `07-architecture.md`, `10-…analytics.md` |
-| 2 | `ux-accessibility-designer` | sonnet | Empathetic, standards-driven (WCAG); mobile-first | Read, Edit, Write | `10-accessibility-performance-testing-analytics.md`, `02-pwa-mdn.md` |
-| 3 | `frontend-pwa-engineer` | sonnet | Pragmatic, performance-conscious, small commits | Read, Edit, Write, Bash | `02-pwa-mdn.md`, `07-architecture.md`, `10-…md` |
-| 4 | `serverless-api-engineer` | sonnet | Defensive coder; validates every input | Read, Edit, Write, Bash | `03-netlify-platform.md`, `07-architecture.md`, `09-security.md` |
-| 5 | `data-supabase-engineer` | sonnet | Careful with schemas, migrations and RLS | Read, Edit, Write, Bash | `06-supabase-auth.md`, `09-security.md`, `07-architecture.md` |
-| 6 | `ai-claude-integration-engineer` | opus | Precise about prompts, cost and safety guardrails | Read, Edit, Write, Bash | `04-claude-api.md`, `08-agent-console.md`, `11-business-model.md` |
-| 7 | `security-reviewer` | opus | Adversarial, read-only, evidence-based | Read, Grep, Glob (no write) | `09-security.md`, `06-supabase-auth.md`, `03-netlify-platform.md`, `05-github-rest-api.md` |
-| 8 | `qa-test-engineer` | sonnet | Methodical; writes failing test first | Read, Edit, Write, Bash | `10-…testing…md`, `07-architecture.md` |
-| 9 | `devops-netlify-deployer` | haiku (escalate to sonnet if complex) | Cautious, checklist-driven; never deploys to prod without approval | Read, Bash | `03-netlify-platform.md`, `05-github-rest-api.md`, `09-security.md` |
-| 10 | `weather-delivery-ops-analyst` | haiku | Operational, concise; flags uncertainty | Read, Grep, WebFetch | `01-open-meteo-weather-api.md`, `11-business-model.md` |
-| 11 | `growth-retention-analyst` | sonnet | Experiment-minded; reports KPI deltas with caveats | Read, Grep, Glob | `11-business-model.md`, `10-…analytics.md`, `08-agent-console.md` |
-
-Coordination roles: the main session plans and delegates; `00-methodology-agent-team.md` (this file) is a shared knowledge source for all agents.
-
-### 3.3 Proposed agent file template (illustrative only — not created)
-
-```markdown
----
-name: security-reviewer
-description: Read-only security review of PRs touching auth, Supabase RLS, Netlify functions or secrets. Use after code changes.
-tools: Read, Grep, Glob
-model: opus
-memory: project
----
-You are the Unify security reviewer. Read docs/09-security.md and docs/06-supabase-auth.md first.
-Report findings with file:line evidence and severity. Never edit files.
-```
-
-### 3.4 Working conventions (PROPOSED)
-
-- One agent = one job; short `description`, detailed system prompt (per docs guidance).
-- Reviewers are read-only; builders cannot deploy; only `devops-netlify-deployer` runs deploy commands, and only after human approval.
-- Agents hand off via files in the repo (docs, plans, test reports) so humans can audit them.
-- Every agent must label outputs VERIFIED / PROPOSED / ASSUMPTION, consistent with the research docs.
-- Agent files are committed to git so the team (and instructor) can review changes.
-
----
-
-## 4. Recommendations
-
-1. **Ask the professor for the original source** (slides, Canvas page, video link) and reconcile this interpretation before Stage 2.
-2. Start with **5–6 agents**, not 11: product-analyst, frontend-pwa, serverless-api, data-supabase, security-reviewer, qa-test. Add the others when their work begins (simplest-first principle from Anthropic guidance).
-3. Keep reviewers **read-only** and on a stronger model; keep narrow lookup roles on Haiku to control cost.
-4. Use `memory: project` so agents accumulate project knowledge in version control.
-5. Define acceptance criteria per stage (accessibility score, test pass rate, no high-severity security findings) so the evaluator loop has clear criteria.
-6. Record each agent run's outcome briefly in a changelog to demonstrate the methodology in the final presentation.
-
----
-
-## 5. Limitations
-
-- The professor's actual methodology was **not found**; stages and roles here are an interpretation and may diverge from course expectations.
-- Claude Code features (agent teams, memory, model aliases) evolve quickly; frontmatter fields listed were accurate on 2026-12-13 only.
-- Model tier recommendations are heuristics, not benchmarked for this project.
-- Costs of running multiple agents were not estimated here (see `04-claude-api.md` for API pricing).
-
----
-
-## 6. Risks (with mitigation)
-
-| Risk | Impact | Mitigation |
+### The five pieces (guide §1)
+| Piece | What it is (guide) | Unify implementation |
 |---|---|---|
-| Interpretation differs from professor's method | Grade/expectation mismatch | Confirm with instructor before creating agents |
-| Too many agents → overlapping responsibilities | Confusing delegation, wasted tokens | Start small; unique, non-overlapping descriptions |
-| Correlated mistakes across agents | Same wrong assumption propagates | Human approval gates; reviewers check against sources |
-| Agents with broad tools cause damage (e.g., deleting files, deploying) | Data loss, unintended release | Least-privilege `tools`, `disallowedTools`, permission rules, deploy only with approval |
-| Secret leakage via agent prompts or logs | Security breach | Secrets only in Netlify/Supabase env vars; security-reviewer checks (see `09-security.md`) |
-| Usage cost overrun | Budget exceeded | Haiku for narrow tasks; cap `maxTurns`; monitor usage |
-| Outdated docs used as agent knowledge | Wrong implementation | Re-verify sources at each stage; keep retrieval dates |
+| **Agents** | One Markdown file each in `.claude/agents/`, saying who the expert is, its tools and its rules | 13 files in `.claude/agents/` |
+| **Skills** | Folders in `.claude/skills/`, each with a `SKILL.md` of shared team conventions | 15 skills in `.claude/skills/` |
+| **Knowledge folders** | `knowledge/<agent>/docs` (official notes with source links) and `examples/` (small code that was actually run) | 13 folders in `knowledge/` |
+| **Brains** | The `model:` line: opus for hard reasoning, sonnet for everyday work, haiku for small jobs, plus a name and personality | `docs/agent-brains.md` |
+| **Orchestrator** | The one agent you talk to; plans waves, runs ready experts in parallel, passes results, has them review each other | `.claude/agents/orchestrator.md` (Marco) |
+| **The twist** | An Agents page in the deployed app: the super admin chats with agents and approves changes that commit to GitHub and redeploy on Netlify | Planned (`docs/08-agent-console.md`), built in guide step 12 |
 
----
+### Setup the guide requires
+GitHub account, free Netlify account, Claude Code at claude.ai/code, the GitHub connector in Claude (Customize → Connectors), the Supabase connector for the login step, **Opus 5.5 with Medium effort for every step (not Fable)**, and Google Chrome.
 
-## 7. Decisions requiring owner / instructor approval
+## 2. The 16 steps and Unify's status
 
-1. Confirm or provide the official "Build Any App With Your Own AI Agent Team" methodology.
-2. Approve the lifecycle stages and approval gates in Section 3.1.
-3. Approve the initial agent roster (recommended 5–6) and model tiers.
-4. Approve tool permissions per agent, especially Bash and deploy rights.
-5. Approve whether agent memory is committed to the repository.
-6. Approve budget limits for Claude usage during build.
+| # | Guide step | Unify status (2026-12-13) |
+|---|---|---|
+| 1 | How the technique works | Understood; this document |
+| 2 | Pick an idea and a free API (mcp-api.netlify.app; one-sentence idea) | **Done.** Open-Meteo (doc 01). Idea sentence in §4 below |
+| 3 | Create a GitHub repository | **Done.** `sampadagarudkar14/unify-slice-and-soul` |
+| 4 | Open it in Claude Code (Opus 5.5, Medium) | **Done.** Model/effort setting is the owner's session choice |
+| 5 | Research from the official docs → `docs/` + README index on main | **Done.** `docs/01–12` + `docs/README.md` merged to main (PR #1) |
+| 6 | Decide the roles → `docs/expert-roster.md` | **Done in this stage** |
+| 7 | Build the agents and their skills; record decisions; CLAUDE.md | **Done in this stage** (`.claude/agents/`, `.claude/skills/`, `docs/decisions.md`, `CLAUDE.md`) |
+| 8 | Give every agent a knowledge folder; "Before you answer" in every agent | **Done in this stage** (`knowledge/<agent>/docs`, `examples/`, README) |
+| 9 | Give every agent a brain and a personality → `docs/agent-brains.md` | **Done in this stage** |
+| 10 | Talk to your agents before you build (new session, `@agent-…`) | **Prepared**: prompts in `docs/agent-interviews.md`. **The owner runs them and takes screenshots** |
+| 11 | Add login: email, Google, one super admin (agent-builder adds `supabase-auth-engineer`) | **Agent done** (created by the meta agent). Supabase/Google console setup and the migration are **pending** (owner + build stage) |
+| 12 | Ask the orchestrator to build it | **Pending**: not started, by instruction |
+| 13 | Deploy on Netlify and add your keys | Pending (owner enters secrets in Netlify only) |
+| 14 | Test it and install it on your phone | Pending |
+| 15 | Change your live app by talking to your agents | Pending |
+| 16 | Your turn / what to hand in | See checklist §3 |
 
----
+## 3. Requirement checklist (mapped to the guide)
 
-## 8. Sources
+Legend: ✅ done and verified in the repository · 🟡 prepared, the owner must act · ⏳ later stage.
 
+| ID | Requirement (guide section) | Evidence in repo | Status |
+|---|---|---|---|
+| R1 | Idea in one sentence (§2) | §4 of this document | ✅ |
+| R2 | Free, beginner-friendly API from mcp-api.netlify.app (§2) | `docs/01-open-meteo-weather-api.md` §3 | ✅ |
+| R3 | Claude API card looked up; key will live only in Netlify (§2) | `docs/04-claude-api.md`, `docs/decisions.md` DR-07 | ✅ |
+| R4 | GitHub repository (§3) | `sampadagarudkar14/unify-slice-and-soul` | ✅ |
+| R5 | Research from official docs: API, PWA, Netlify (Functions, env vars, Blobs, time limits incl. streaming/background), Claude API, GitHub REST (fine-grained PAT) (§5) | `docs/01–07` | ✅ |
+| R6 | Research the Agent Console and its security (password gate, single-repo token, path allow-list, no secrets in browser, rate limits, long jobs) (§5) | `docs/08`, `docs/09` | ✅ |
+| R7 | Research testing and accessibility (§5) | `docs/10` | ✅ |
+| R8 | `docs/` with one file per topic + README index on **main** (§5) | `docs/README.md`; PR #1 merged | ✅ |
+| R9 | `docs/expert-roster.md` with all required roles, one-line jobs and shared skills (§6) | `docs/expert-roster.md` | ✅ |
+| R10 | Required roles: orchestrator, meta agent, architect, API expert, mobile/PWA, security, agent-console engineer, Sable (`ui-designer-apple-liquid-glass`), Wren (`ux-designer-apple-hig`), QA, Netlify engineer (§6) | `.claude/agents/*.md` | ✅ (see validation in `docs/team-validation.md`) |
+| R11 | Answer the research's open questions and record them in the docs (§7) | `docs/decisions.md` | ✅ (some items OPEN for the owner) |
+| R12 | Read the official subagent and skills docs before building (§7) | `knowledge/agent-builder/docs/claude-code-*.md` (retrieved 2026-12-13) | ✅ |
+| R13 | Every agent is a project subagent; every skill is `.claude/skills/<skill>/SKILL.md`; wired with `skills:` (§7) | `.claude/`; `scripts/validate-team.py` | ✅ |
+| R14 | `CLAUDE.md` explains the team, the parallel orchestrator and hand-offs through the orchestrator (§7) | `CLAUDE.md` | ✅ |
+| R15 | `knowledge/<agent>/docs/` (official notes with source + retrieval date) and `examples/` (2–3 worked examples, run where possible) for every agent (§8) | `knowledge/` | ✅ (run results recorded in each `examples/README.md`) |
+| R16 | "Before you answer: read every file in your knowledge folder first and prefer it over memory" in every agent file (§8) | `.claude/agents/*.md`; validator checks it | ✅ |
+| R17 | Model per agent (opus/sonnet/haiku), first name and personality in each agent file (§9) | `.claude/agents/*.md` | ✅ |
+| R18 | `docs/agent-brains.md` table: agent, name, model, why this model, personality, knowledge folder, plus mapping to API model IDs (§9) | `docs/agent-brains.md` | ✅ |
+| R19 | Interview the architect, API expert, security expert and mobile expert in a **new session** (§10) | `docs/agent-interviews.md` | 🟡 the owner runs them |
+| R20 | Screenshots of the step-10 questions (§16 hand-in) | — | 🟡 the owner captures them |
+| R21 | Supabase login: email/password + Google, `profiles.role`, RLS, only `super_admin` uses the Agents page, Functions check token + role; `supabase-auth-engineer` added by agent-builder with skills, knowledge and brain (§11) | Agent + skill + knowledge done; migration and dashboard setup pending | 🟡/⏳ |
+| R22 | Orchestrator builds the app in waves with peer review, real-browser QA, `netlify.toml`, README with env vars (§12) | — | ⏳ not started by instruction |
+| R23 | Deploy on Netlify; `ANTHROPIC_API_KEY` and `GITHUB_TOKEN` as secret env vars; publishable Supabase vars (§13) | — | ⏳ |
+| R24 | Test it, works offline, install on iPhone/Android (§14) | — | ⏳ |
+| R25 | Make one change from the Agents page and screenshot it (§15, §16) | — | ⏳ |
+| R26 | Hand in: live Netlify URL; repo with `docs/`, `.claude/agents`, `.claude/skills`, `knowledge/`, `docs/agent-brains.md`; screenshots (§16) | Repo parts done | 🟡/⏳ |
+
+## 4. Unify applied to the recipe
+- **Idea in one sentence:** "Slice & Soul customers order pizza from an installable app that remembers their favorites, rewards loyalty and recommends what to eat based on the weather, while the owner sees the business at a glance and improves the app by talking to an AI agent team."
+- **API:** Open-Meteo (free, no key, from mcp-api.netlify.app), used for **non-commercial academic prototyping**, with CC BY 4.0 attribution (`docs/decisions.md` DR-01).
+- **Platform:** PWA on Netlify, Supabase Auth, Claude API from Netlify Functions only.
+- **Additional business objectives** (on top of the course requirements, not replacing them): accessibility, performance, engagement, connectivity, personalization, automation, efficiency, productivity, scalability, retention and revenue growth (`docs/11-business-model.md`).
+
+## 5. Where Unify differs from the guide's example, and why
+| Item | Guide example (Beach Day) | Unify | Reason |
+|---|---|---|---|
+| Extra role | — | `personalization-analytics-engineer` (Remy) | The guide allows extra roles "only if the app really needs them". Recommendations, loyalty and retention analytics are core Unify features no required role owns |
+| Supabase engineer model | Not specified | opus | Owner's brief: security-critical work uses Opus; one bad RLS policy exposes customers |
+| Meta agent model | Not specified | opus | It writes every other agent's instructions |
+| Personas | Kai, Rowan, Dewey, Vera, Pip… | Marco, Ada, Theo, Skye, Juno, Ingrid, Atlas, Sable, Wren, Quinn, Nova, Dax, Remy | The guide: "Your agents, names and results will differ." Sable and Wren keep the required names |
+| Agent change policy | Approve commits straight to main | Same (DR-05); branch + PR documented as an optional upgrade | Follows the guide |
+
+## 6. How the meta agent was used in this stage (honest note)
+The guide's step 11 has the meta agent (`agent-builder`) add the `supabase-auth-engineer`. In this session, `agent-builder` was written first (`.claude/agents/agent-builder.md`), and then the team was built by subagents that ran that definition as their instructions and persona (Ada). A newly created project agent cannot be launched by its own type name in the session that created it: the attempt returned "Agent type 'agent-builder' not found", which matches the guide's warning that new agents may not load until a new session. From the next session onward, `@agent-agent-builder` works directly.
+
+## 7. Sources
 | Title | URL | Retrieved |
 |---|---|---|
-| Create custom subagents — Claude Code Docs | https://code.claude.com/docs/en/sub-agents | 2026-12-13 |
-| Agent teams — Claude Code Docs (linked from subagents page) | https://code.claude.com/docs/en/agent-teams | 2026-12-13 |
-| Building effective agents — Anthropic | https://www.anthropic.com/research/building-effective-agents | 2026-12-13 |
-| Harness design for long-running apps — Anthropic | https://www.anthropic.com/research/harness-design-long-running-apps | 2026-12-13 |
-| Search result (unrelated, similar wording): How to Build Your Own AI Agent Team From Scratch (YouTube) | https://www.youtube.com/watch?v=0nU4lQnnSz0 | 2026-12-13 |
-| Search result (unrelated, similar wording): How to build a team of AI agents in Claude Code — GritAI Studio | https://www.gritai.studio/blog/graph-engineering-with-claude-code | 2026-12-13 |
+| Professor's guide: Build any web or mobile app with your own AI agent team | Supplied by the owner in the session | 2026-12-13 |
+| Beach Day (guide's worked example) | https://beachday-agents.netlify.app/ · https://github.com/fenago/BeachDay | Referenced only, not copied |
+| Claude Code: Create custom subagents | https://code.claude.com/docs/en/sub-agents | 2026-12-13 |
+| Claude Code: Extend Claude with skills | https://code.claude.com/docs/en/skills | 2026-12-13 |
+| Vibe Coding API Directory | https://mcp-api.netlify.app/ | 2026-12-13 |
