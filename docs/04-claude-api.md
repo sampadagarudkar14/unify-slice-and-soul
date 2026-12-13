@@ -48,7 +48,7 @@ Unify will call Claude only from Netlify Functions (server side), never from the
 - Limits are measured in RPM, ITPM and OTPM per model class and enforced with a token-bucket algorithm. When exceeded, the API returns HTTP 429, often with a `retry-after` header. Cached input tokens (`cache_read_input_tokens`) do **not** count toward ITPM.
 - Monthly spend caps by tier: **Start $500**, **Build $1,000**, **Scale $200,000**. Custom-tier caps are arranged with Anthropic.
 - An organization can set its own **lower** spend limit in Console → Spending → Spend limits. Once usage reaches it, requests return HTTP 400 `invalid_request_error` ("You have reached your specified API usage limits"). Workspace-level limits also exist.
-- When the tier cap itself is reached, the API returns `rate_limit_error` with **no** `retry-after` header, and retries fail until access resumes.
+- When the tier cap itself is reached, the API returns HTTP 429 `rate_limit_error` with `error.details.error_code: "enforced_spend_limit_reached"` and **no** `retry-after` header. Retries fail until access resumes on the 1st of the next month (00:00 UTC).
 
 ## 3. Practical application to Unify (PROPOSED)
 
@@ -72,10 +72,10 @@ Unify will call Claude only from Netlify Functions (server side), never from the
 2. Stream SSE from Claude through to the browser with a Netlify streaming function. Use plain (non-streaming) JSON for short recommendation calls.
 3. Make the model ID configurable per route through an env var (e.g. `CLAUDE_MODEL_CHAT`), so the owner can change it without a code edit.
 4. Log the token usage of every call (user ID, route, model, input/output tokens) to support cost analytics.
-5. Handle errors by type: 429 (honour `retry-after`), 529 or a mid-stream `overloaded_error` (show a friendly retry message), 400 caused by a spend limit (show an admin alert), and `refusal` (show a safe fallback message).
+5. Handle errors by type: 429 (honour `retry-after`; never retry `enforced_spend_limit_reached`), 529 or a mid-stream `overloaded_error` (show a friendly retry message), 400 caused by a spend limit (show an admin alert), and `refusal` (show a safe fallback message).
 
 ## 5. Technical limitations
-- Opus-class responses can take tens of seconds or longer. A synchronous Netlify Function has a short timeout (see `03-netlify-platform.md`), so long agent work needs streaming or a background function.
+- Opus-class responses can take tens of seconds or longer. A synchronous or streaming Netlify Function stops at 60 s (see `03-netlify-platform.md`), so each chat turn needs a `max_tokens` cap and long agent work needs a background function (15 min, no streaming).
 - Model IDs eventually retire. The docs list Opus 5.5 retirement as "not sooner than September 22, 2027".
 - On Opus 5.5 and Sonnet 5.5, thinking can't be turned off; you can only lower `effort`. Forced tool choice is not supported.
 - Rate limits depend on the organization's usage tier. A new account starts with low limits.
