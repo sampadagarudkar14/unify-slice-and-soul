@@ -34,7 +34,7 @@ Use tokens only; never hard-code a hex in a component. `theme_color` in the mani
 ## Glass surfaces
 ```css
 .glass {
-  background: rgb(251 244 234 / 0.78);           /* crust at 78% */
+  background: rgb(251 244 234 / 0.88);           /* crust at 88% (contrast-tested) */
   backdrop-filter: blur(20px) saturate(1.4);
   -webkit-backdrop-filter: blur(20px) saturate(1.4);
   border: 1px solid rgb(255 255 255 / 0.5);
@@ -50,7 +50,8 @@ Use tokens only; never hard-code a hex in a component. `theme_color` in the mani
 ```
 Rules:
 - Text on glass is charcoal (`--color-text`) at ≥ 15 px semibold. Never muted grey or brand red on glass.
-- Glass opacity never below 0.72. Measure contrast against the **worst** backdrop that can scroll beneath it (a dark pizza photo and the light background); if either fails 4.5:1, use the solid surface.
+- Glass opacity never below 0.88. Measure contrast against the **worst case**: a pure black and a pure white backdrop scrolling beneath it. If either fails 4.5:1, use the solid surface.
+- **Source of truth for token values:** `knowledge/ui-designer-apple-liquid-glass/examples/slice-and-soul-tokens.css`, which is checked by `contrast.test.mjs` (44 tests passing on 2026-12-13). If this skill or `tokens.md` disagrees with that file, the tested file wins. Sable must re-run the test after any colour change.
 - Browser support for `prefers-reduced-transparency` was not verified in our research; the `prefers-contrast` and `@supports` fallbacks cover the rest. Test on a real iPhone with Reduce Transparency on.
 - No glass on the Agents page diff view, forms or checkout totals.
 
