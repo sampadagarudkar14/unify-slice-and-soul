@@ -1,0 +1,32 @@
+{
+  "description": "Task graph behind ../wave-plan-build-unify.md. 'needs' lists task ids whose output must exist first. Reviews are tasks too.",
+  "tasks": [
+    { "id": "arch-plan",        "owner": "software-architect",                 "needs": [] },
+    { "id": "threat-model",     "owner": "security-engineer",                  "needs": [] },
+    { "id": "ux-flows",         "owner": "ux-designer-apple-hig",              "needs": [] },
+    { "id": "design-tokens",    "owner": "ui-designer-apple-liquid-glass",     "needs": [] },
+    { "id": "weather-rules",    "owner": "open-meteo-integrator",              "needs": [] },
+    { "id": "auth-design",      "owner": "supabase-auth-engineer",             "needs": [] },
+    { "id": "kpi-spec",         "owner": "personalization-analytics-engineer", "needs": [] },
+    { "id": "test-strategy",    "owner": "qa-engineer",                        "needs": [] },
+
+    { "id": "netlify-config",   "owner": "netlify-engineer",       "needs": ["arch-plan", "threat-model"] },
+    { "id": "console-plan",     "owner": "agent-console-engineer", "needs": ["arch-plan", "threat-model", "auth-design"] },
+    { "id": "pwa-shell-plan",   "owner": "pwa-mobile-engineer",    "needs": ["arch-plan", "design-tokens"] },
+    { "id": "review-ux-ui",     "owner": "ui-designer-apple-liquid-glass", "needs": ["ux-flows", "design-tokens"] },
+    { "id": "review-auth",      "owner": "security-engineer",      "needs": ["auth-design", "threat-model"] },
+
+    { "id": "build-auth",       "owner": "supabase-auth-engineer",             "needs": ["review-auth"] },
+    { "id": "build-pwa",        "owner": "pwa-mobile-engineer",                "needs": ["pwa-shell-plan", "review-ux-ui"] },
+    { "id": "build-weather",    "owner": "open-meteo-integrator",              "needs": ["weather-rules", "netlify-config"] },
+    { "id": "build-recs",       "owner": "personalization-analytics-engineer", "needs": ["kpi-spec", "arch-plan", "auth-design"] },
+    { "id": "review-console",   "owner": "security-engineer",                  "needs": ["console-plan", "netlify-config"] },
+
+    { "id": "build-console",    "owner": "agent-console-engineer",  "needs": ["review-console", "build-auth"] },
+    { "id": "review-structure", "owner": "software-architect",      "needs": ["build-pwa", "build-weather", "build-recs", "build-auth"] },
+
+    { "id": "review-console-code", "owner": "security-engineer",   "needs": ["build-console"] },
+
+    { "id": "release-gate",     "owner": "qa-engineer",            "needs": ["test-strategy", "review-structure", "review-console-code"] }
+  ]
+}

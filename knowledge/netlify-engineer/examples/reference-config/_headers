@@ -1,0 +1,14 @@
+# Reference _headers for Unify (put in public/ so the build copies it to dist/).
+# Applies to static files only; Netlify Functions must return their own headers.
+# The browser never calls api.anthropic.com or api.github.com, so they are not in connect-src.
+# *.supabase.co is the research example; narrowing it to the real project host is an owner/security decision.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self)
+
+/sw.js
+  Cache-Control: no-cache

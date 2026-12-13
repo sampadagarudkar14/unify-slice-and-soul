@@ -171,7 +171,7 @@ Sensitivity (FINANCIAL ASSUMPTION): at 15% commission (DoorDash Basic) the per-o
 
 ## 5. Limitations
 
-- Commission rates are **published list rates**; negotiated or regional contracts may differ. US pickup commission rates for DoorDash were not verified (only Canadian pickup rates appeared in search results).
+- Commission rates are **published list rates**; negotiated or regional contracts may differ. Update (2026-12-13): the knowledge builder for `personalization-analytics-engineer` reported that the DoorDash pricing page says "Pickup is 6% on all plans". It is recorded in `knowledge/personalization-analytics-engineer/docs/loyalty-and-commission-facts.md`; re-confirm it on the official DoorDash merchant pricing page before quoting it.
 - Toast pricing, Square processing rates, and current ChowNow subscription pricing were not verified from official pages.
 - No retrieved industry statistics (NRA, Census, Bain); market sizing is absent.
 - Customer segments and location are assumptions; no owner sales data was available.

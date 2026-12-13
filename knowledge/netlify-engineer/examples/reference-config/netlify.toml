@@ -1,0 +1,19 @@
+# Reference netlify.toml for Unify (example only; the real file is written when the owner asks to build).
+# No secrets here: this file is committed, and its variables are not visible to functions.
+# Facts: knowledge/netlify-engineer/docs/netlify-headers-and-config.md
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+
+# Security headers for static files live in public/_headers (copied to dist/_headers).
+# Functions are NOT covered by these headers; each function sets its own on its Response.
+
+[[redirects]]
+  # SPA fallback. Functions with config.path take precedence over this rule.
+  from = "/*"
+  to = "/index.html"
+  status = 200
