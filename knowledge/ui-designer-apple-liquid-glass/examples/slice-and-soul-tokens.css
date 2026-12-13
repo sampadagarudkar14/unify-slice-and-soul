@@ -1,0 +1,197 @@
+/*
+ * Slice & Soul design tokens (worked example for Sable, ui-designer-apple-liquid-glass)
+ *
+ * Status: PROPOSED. This is our design interpretation, not an Apple web API.
+ * "Liquid Glass" is Apple's native-platform material (SwiftUI glassEffect,
+ * UIGlassEffect, NSGlassEffectView). On the web we only approximate it with
+ * CSS: a translucent tint + backdrop-filter, with an opaque fallback.
+ *
+ * Rules this file encodes (sources in ../docs/):
+ *  - Glass is for the functional layer only (tab bar, sticky cart bar, sheets),
+ *    never for content cards (Apple HIG > Materials).
+ *  - Every text/background pair below is checked by contrast.test.mjs:
+ *    >= 4.5:1 for normal text (WCAG 2.2 SC 1.4.3), including text on the glass
+ *    tint composited over a pure black or pure white backdrop (worst cases).
+ *  - Solid fallback when backdrop-filter is unsupported (@supports), when the
+ *    user asks for reduced transparency, and when the user asks for more contrast.
+ *
+ * Naming: primitives are --ss-<theme>-<role> and are unique so the test can
+ * read them; components use only the semantic --color-* tokens.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---- Primitive palette: light ("flour and brick oven") ---- */
+  --ss-light-bg: #FBF5EC;              /* flour cream page background */
+  --ss-light-surface: #FFFFFF;         /* cards, sheets (content layer) */
+  --ss-light-glass-fallback: #FFF8EF;  /* opaque stand-in for glass */
+  --ss-light-glass-tint: rgb(255 248 239 / 0.88); /* translucent glass tint */
+  --ss-light-text: #2B1A12;            /* espresso */
+  --ss-light-text-secondary: #6B4A3A;  /* crust brown */
+  --ss-light-brand: #A63A1F;           /* brick red: links, accent text */
+  --ss-light-on-brand: #FFFFFF;        /* label on brick-red buttons */
+  --ss-light-basil: #2F6B3A;           /* success text */
+  --ss-light-focus: #1D5FBF;           /* focus ring */
+
+  /* ---- Primitive palette: dark ("wood-fired night") ---- */
+  --ss-dark-bg: #1A120D;
+  --ss-dark-surface: #261A13;
+  --ss-dark-glass-fallback: #2A1D15;
+  --ss-dark-glass-tint: rgb(42 29 21 / 0.88);
+  --ss-dark-text: #F6EDE3;
+  --ss-dark-text-secondary: #CDB8A6;
+  --ss-dark-brand: #F0896A;            /* ember: links, accent text on dark */
+  --ss-dark-button: #A83D25;           /* brick button fill on dark */
+  --ss-dark-on-button: #F6EDE3;
+  --ss-dark-basil: #8FCB98;
+  --ss-dark-focus: #8AB4F8;
+
+  /* ---- Primitive palette: increased contrast (prefers-contrast: more) ---- */
+  --ss-hc-light-bg: #FFFFFF;
+  --ss-hc-light-text: #140B07;
+  --ss-hc-light-text-secondary: #3F2A20;
+  --ss-hc-light-brand: #7E2711;
+  --ss-hc-dark-bg: #000000;
+  --ss-hc-dark-text: #FFFFFF;
+  --ss-hc-dark-text-secondary: #EADCCF;
+  --ss-hc-dark-brand: #FFB49C;
+
+  /* ---- Semantic tokens (light by default) ---- */
+  --color-bg: var(--ss-light-bg);
+  --color-surface: var(--ss-light-surface);
+  --color-glass-fallback: var(--ss-light-glass-fallback);
+  --color-glass-tint: var(--ss-light-glass-tint);
+  --color-glass-border: rgb(43 26 18 / 0.14);
+  --color-text: var(--ss-light-text);
+  --color-text-secondary: var(--ss-light-text-secondary);
+  --color-brand: var(--ss-light-brand);
+  --color-button: var(--ss-light-brand);
+  --color-on-button: var(--ss-light-on-brand);
+  --color-success: var(--ss-light-basil);
+  --color-focus: var(--ss-light-focus);
+
+  /* ---- Glass parameters (PROPOSED values, tune on real devices) ---- */
+  --glass-blur: 20px;
+  --glass-saturate: 160%;
+  --glass-radius: 22px;
+
+  /* ---- Type (system stack; SF Pro renders on Apple devices) ---- */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-size-body: 1.0625rem;   /* 17px at 16px root, Apple's iOS default body size */
+  --font-size-caption: 0.75rem;  /* 12px; do not go below 11px (Apple iOS minimum) */
+  --font-size-title: 1.75rem;    /* 28px */
+  --font-weight-body: 400;       /* avoid Ultralight/Thin/Light per HIG Typography */
+  --font-weight-emphasis: 600;
+
+  /* ---- Touch targets ---- */
+  --target-min: 44px;            /* Apple iOS default control size; WCAG 2.5.8 AA floor is 24px */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--ss-dark-bg);
+    --color-surface: var(--ss-dark-surface);
+    --color-glass-fallback: var(--ss-dark-glass-fallback);
+    --color-glass-tint: var(--ss-dark-glass-tint);
+    --color-glass-border: rgb(246 237 227 / 0.16);
+    --color-text: var(--ss-dark-text);
+    --color-text-secondary: var(--ss-dark-text-secondary);
+    --color-brand: var(--ss-dark-brand);
+    --color-button: var(--ss-dark-button);
+    --color-on-button: var(--ss-dark-on-button);
+    --color-success: var(--ss-dark-basil);
+    --color-focus: var(--ss-dark-focus);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-bg: var(--ss-hc-light-bg);
+    --color-surface: var(--ss-hc-light-bg);
+    --color-glass-fallback: var(--ss-hc-light-bg);
+    --color-text: var(--ss-hc-light-text);
+    --color-text-secondary: var(--ss-hc-light-text-secondary);
+    --color-brand: var(--ss-hc-light-brand);
+    --color-button: var(--ss-hc-light-brand);
+    --color-glass-border: var(--ss-hc-light-text);
+  }
+}
+
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+    --color-bg: var(--ss-hc-dark-bg);
+    --color-surface: var(--ss-hc-dark-bg);
+    --color-glass-fallback: var(--ss-hc-dark-bg);
+    --color-text: var(--ss-hc-dark-text);
+    --color-text-secondary: var(--ss-hc-dark-text-secondary);
+    --color-brand: var(--ss-hc-dark-brand);
+    --color-button: var(--ss-dark-button);
+    --color-on-button: var(--ss-hc-dark-text);
+    --color-glass-border: var(--ss-hc-dark-text);
+  }
+}
+
+/* ---- Glass surface: functional layer only (tab bar, cart bar, sheets) ---- */
+
+/* 1. Default: opaque, readable everywhere. */
+.glass {
+  background: var(--color-glass-fallback);
+  color: var(--color-text);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--glass-radius);
+}
+
+/* 2. Progressive enhancement: translucent tint + backdrop blur where supported.
+ *    -webkit- prefix kept for older Safari (see docs note on browser support). */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--color-glass-tint);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  }
+}
+
+/* 3. User asked for less transparency: back to opaque.
+ *    Placed after @supports so it wins. Not supported in Safari per MDN,
+ *    so the 0.88 tint itself must already pass contrast (it does, see test). */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--color-glass-fallback);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* 4. User asked for more contrast: opaque surface and a solid, visible border. */
+@media (prefers-contrast: more) {
+  .glass {
+    background: var(--color-glass-fallback);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-width: 2px;
+  }
+}
+
+/* Buttons keep a 44px minimum target and a visible focus ring. */
+.button {
+  min-block-size: var(--target-min);
+  min-inline-size: var(--target-min);
+  background: var(--color-button);
+  color: var(--color-on-button);
+  font: var(--font-weight-emphasis) var(--font-size-body) / 1.3 var(--font-sans);
+  border: 0;
+  border-radius: 999px;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
