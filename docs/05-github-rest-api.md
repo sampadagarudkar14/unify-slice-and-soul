@@ -1,5 +1,7 @@
 # 05 — GitHub REST API: Committing AI-Proposed Diffs from a Netlify Function
 
+> **Superseded notes (2026-12-13, orchestrator):** Superseded by **DR-05** (Approve commits straight to `main` with base-SHA check, audit log and a 2-per-day cap; the branch + PR flow below is the documented upgrade path) and **DR-06** (fine-grained PAT, Contents read/write only; no Pull requests permission, no GitHub App in v1).
+
 > Research topic 5 · Retrieved **2026-12-13** · Status: research only (no application code)
 > Labels: **VERIFIED FACT** = read in official docs on the retrieval date · **PROPOSED** = our design suggestion · **Not verified** = could not be confirmed in official docs during this session
 

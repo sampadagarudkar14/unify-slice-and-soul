@@ -1,5 +1,7 @@
 # 01 — Open-Meteo Weather API: delivery planning and weather-aware recommendations
 
+> **Superseded notes (2026-12-13, orchestrator):** Gust rule "gusts ≥ 30 mph → severe" (§4) is superseded by **DR-20**: wind-only delays are capped at +5 min and there are no scooter warnings. Buffers: wet +5, severe +15, hazard +20 (DR-20). Store location: DR-16. Endpoint: store-only `GET /api/weather` (DR-19).
+
 > Project: **Unify** for **Slice & Soul**, "Connecting customers, businesses and AI."
 > Stage: RESEARCH ONLY. No application code.
 > Retrieval date for all sources: **2026-12-13**

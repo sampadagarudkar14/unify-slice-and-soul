@@ -1,5 +1,7 @@
 # 04 — Claude API: Messages, Models, Tool Use, Streaming
 
+> **Superseded notes (2026-12-13, orchestrator):** Headers: superseded by **DR-33** (use the official SDK; it sets the headers). Model per feature: **DR-39**. Paid AI is off by default with budgets in **DR-27**.
+
 > Research topic 4 · Retrieved **2026-12-13** · Status: research only (no application code)
 > Labels: **VERIFIED FACT** = read in official docs on the retrieval date · **PROPOSED** = our design suggestion · **ASSUMPTION** = unverified estimate
 

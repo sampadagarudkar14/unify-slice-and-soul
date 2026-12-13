@@ -1,5 +1,7 @@
 # 06 — Supabase Auth: Email/Password, Google OAuth, JWTs, RLS and the Super Admin Role
 
+> **Superseded notes (2026-12-13, orchestrator):** Superseded by **DR-03** (`profiles.role` = `user`/`super_admin`, not a `user_roles` table; **no secret key** anywhere: privileged writes use `security definer` RPCs with the user's JWT), **DR-23** (recent sign-in from `auth.sessions`, not JWT `iat`), and **C-17** (Deploy Previews are off, so no `**--<site>.netlify.app` redirect URLs).
+
 > Research topic 6 · Retrieved **2026-12-13** · Status: research only (no application code)
 > Labels: **VERIFIED FACT** = read in official docs on the retrieval date · **PROPOSED** = our design suggestion · **Not verified** = could not be confirmed in official docs during this session
 
