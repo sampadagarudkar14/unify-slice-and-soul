@@ -155,7 +155,7 @@ Illustrative `netlify.toml` (Vite SPA; no secrets in this file):
 
 ## 4. Architecture recommendations (PROPOSED)
 1. **Plan: start on Personal** for smart secret detection and credit top-ups, so the site is never hard-paused like on Free. **Move to Pro** if you need per-context secrets (D4), scopes, memory >1 GB, audit logs, or more rate-limit rules.
-2. **Agent changes go through a PR.** The approve function should commit to a branch and open a PR, which produces a **Deploy Preview at 0 credits**. The super admin then checks the preview and merges, and only the merge costs a production deploy (15 credits). Use direct commits to `main` only as an explicit fallback.
+2. **Agent changes go through a PR.** After Claude proposes, the agent pipeline should commit to an `agent/<id>` branch and open a PR, which produces a **Deploy Preview at 0 credits**. The super admin then checks the preview, and the approve function merges. Only the merge costs a production deploy (15 credits). Use direct commits to `main` only as an explicit fallback.
 3. **Keep Claude calls under 60 s.** Stream short customer-facing responses. Run long agent reasoning in a background function (15 min) that persists results to Supabase, with the UI polling or using Supabase Realtime.
 4. **Set a `rateLimit` on `/api/recommend` and `/api/agent/*`** (2 rules on Free/Personal), and keep a per-user quota in Supabase as defence in depth.
 5. **Put functions in the same region as Supabase** (e.g. `fra` or `dub` for an EU project) and Blobs in the matching AWS region.
