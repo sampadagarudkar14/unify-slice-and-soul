@@ -61,7 +61,7 @@ Key findings:
 - **VERIFIED FACT** — The Messages API streams over server-sent events. Tool-call arguments arrive as `input_json_delta` events with `partial_json` fragments. ([Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming))
 - **VERIFIED FACT** — `max_tokens` caps output per call. Thinking tokens count toward it. ([Create a Message](https://platform.claude.com/docs/en/api/messages/create))
 - **VERIFIED FACT** — Adding `strict: true` to a custom tool definition makes Claude's tool calls match the schema exactly. `tool_choice` can force or disable tool use, and `disable_parallel_tool_use` is available. ([Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview))
-- **VERIFIED FACT** — Current model IDs include `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` and `claude-fable-5-2`. ([Models overview](https://platform.claude.com/docs/en/about-claude/models/overview))
+- **VERIFIED FACT** — Current model IDs include `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` and `claude-fable-5-2`. ([Models overview](https://platform.claude.com/docs/en/models/overview))
 - **VERIFIED FACT** — Anthropic recommends delivering untrusted third-party content only inside `tool_result` blocks, stating in the system prompt that tool content is untrusted data, JSON-encoding untrusted strings, and applying least privilege. ([Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks))
 
 ### 2.3 Netlify Functions
@@ -288,7 +288,7 @@ draft ──► proposed ──► approved ──► committed ──► deploy
 | Streaming messages — Claude Platform Docs | https://platform.claude.com/docs/en/build-with-claude/streaming | 2026-12-13 |
 | Create a Message — Claude API reference | https://platform.claude.com/docs/en/api/messages/create | 2026-12-13 |
 | Tool use with Claude — overview | https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview | 2026-12-13 |
-| Models overview | https://platform.claude.com/docs/en/about-claude/models/overview | 2026-12-13 |
+| Models overview | https://platform.claude.com/docs/en/models/overview | 2026-12-13 |
 | Mitigate jailbreaks and prompt injections | https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks | 2026-12-13 |
 | Netlify — Configuration for functions | https://docs.netlify.com/build/functions/configuration/ | 2026-12-13 |
 | Netlify — Functions API reference (streaming) | https://docs.netlify.com/build/functions/api/ | 2026-12-13 |
