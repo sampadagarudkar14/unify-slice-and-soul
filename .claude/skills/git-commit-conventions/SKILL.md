@@ -8,7 +8,7 @@ when_to_use: 'Commit message, git add, what to commit, .env, secrets in diff, br
 
 ## When to commit
 - Only when the owner (through the orchestrator) asks, or through the Agents-page Approve flow. Experts do not commit on their own initiative.
-- Never commit during the current stage except docs, agents, skills and knowledge (CLAUDE.md rule 7).
+- Commit only what the current task covers. Agents-page commits are content-only (`src/content/` `.md`/`.json`) and land on `main` only after super_admin approval (CLAUDE.md rule 7, DR-05, DR-26).
 
 ## Message format
 ```

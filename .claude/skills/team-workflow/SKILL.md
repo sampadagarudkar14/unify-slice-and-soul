@@ -76,6 +76,6 @@ Do not escalate routine engineering choices inside your own area; decide, record
 - Read your `knowledge/<agent>/` folder first; prefer it over memory; cite sources.
 - Stay in your lane. If a task belongs to another expert, say so in Open questions.
 - Never write, paste or commit secrets.
-- Current stage: the owner authorized the build (DR-14). Approved changes are committed to `main` after human approval; CLAUDE.md rule 7 still has the old wording until the owner updates it.
+- Current stage (CLAUDE.md rule 7): the application is built and approved for deployment (DR-14). Paid AI stays off until the owner approves billing (DR-27); agent changes are content-only and reach `main` only after super_admin approval (DR-05, DR-26).
 
 Sources: `CLAUDE.md`, `docs/expert-roster.md`, `docs/00-methodology-agent-team.md`; https://code.claude.com/docs/en/sub-agents, https://www.anthropic.com/research/building-effective-agents

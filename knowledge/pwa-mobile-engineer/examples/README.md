@@ -10,7 +10,7 @@ Node 22 built-ins only; no npm installs, no network at test time.
 ## Limits (say these out loud)
 - The manifest test checks JSON members only. It does **not** prove the icon files exist, have the right pixel sizes or keep the logo in the maskable safe zone. Check those in Chrome DevTools > Application > Manifest/Icons and on a real Android phone and iPhone.
 - `sw-routing.mjs` decides the strategy; it does not implement caching. The real `sw.js` (later, when the owner says build) maps each strategy to Cache API code.
-- Brand colours come from the PROPOSED `slice-and-soul-design-system` skill; the final name, colours and icon artwork are owner decisions.
+- Brand colours come from the `slice-and-soul-design-system` skill: forest green `#1E5631` and cream `#FAF6EC` (DR-15). The "U" monogram icon is DECIDED (owner) 2026-12-14.
 
 ## Run log
 | Date | Command (from this folder) | Result |

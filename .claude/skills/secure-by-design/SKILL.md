@@ -52,7 +52,7 @@ Return generic errors (`{"error":"forbidden"}`); never echo stack traces, SQL or
 | L2 per user | Atomic counters in Postgres (`INSERT … ON CONFLICT … DO UPDATE … RETURNING`) |
 | L3 dollars | Daily caps from `usage` (DR-27): global $0.60, per customer $0.02 (20 requests), Agents page $0.50 (40 turns); `max_tokens` 400 / 2,000 |
 | L4 provider | Dedicated Anthropic workspace, $5/month spend limit (DR-07, DR-27) |
-Paid AI is **off** (`ai_enabled`, `agents_enabled`, `approve_enabled` false) until the owner explicitly approves billing; amounts stay OPEN until then.
+Paid AI is **off** (`ai_enabled`, `agents_enabled`, `approve_enabled` false) until the owner explicitly approves billing. The amounts are approved and enforced (DR-27, DECIDED (owner) 2026-12-14).
 Never use Netlify Blobs for counters (no atomic increment, last write wins).
 
 ## Headers (Netlify `[[headers]]`)
@@ -60,7 +60,7 @@ Never use Netlify Blobs for counters (no atomic increment, last write wins).
 
 ## Audit log
 `public.audit_log` (DR-31): append-only; insert only through `append_audit` (fixed action list); no UPDATE/DELETE grants; readable by `super_admin` only. Rows: actor, action, entity, timestamps, base/commit SHA, token counts. Never store tokens or prompt contents.
-**Known limitation (documented, not built):** the log is not tamper-evident. A hash chain + HMAC (`docs/09`) would need a server secret; it is listed as an upgrade, so do not claim tamper evidence.
+**Known limitation (DR-31, DECIDED (owner) 2026-12-14; documented, not built):** the log is not tamper-evident. A hash chain + HMAC (`docs/09`) would need a server secret; it is listed as an upgrade, so do not claim tamper evidence.
 
 ## Review checklist (Ingrid's sign-off)
 OWASP Top 10:2025 (A01 Broken Access Control … A10 Mishandling of Exceptional Conditions) and OWASP LLM Top 10 2025 (LLM01 Prompt Injection … LLM10 Unbounded Consumption): for each, name the control or "N/A with reason". Mapping table: `docs/09-security.md` §3.8. Threat table T1–T16: §6.

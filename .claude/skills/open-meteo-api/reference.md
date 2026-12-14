@@ -59,7 +59,7 @@ Worst case over the next 2 hours. Wind cap and "no scooter warnings" DECIDED by 
 | Forecast missing or failed | `unknown` | +0 (weather never blocks ordering) |
 No scooter-specific warnings or pause flags (`pauseScooters` removed, C-20).
 
-## Menu mood (DR-36, PROPOSED)
+## Menu mood (DR-36, DECIDED (owner) 2026-12-14)
 - Rain or hazard → "cozy" (comfort bundle).
 - Feels-like ≥ 88 °F → "hot" (cold drinks, salads, gelato add-on).
 - Feels-like ≤ 60 °F → "cool" (soups, calzones).

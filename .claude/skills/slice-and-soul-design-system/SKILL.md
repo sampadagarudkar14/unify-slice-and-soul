@@ -6,7 +6,7 @@ when_to_use: 'Design tokens, colour palette, theme_color, glass card, blur, dark
 
 # Slice & Soul design system
 
-> **Status: palette DECIDED by the owner (DR-15): forest green, cream and gold.** The tested source of truth is `src/styles/tokens.css`, checked by the WCAG 2.2 AA contrast cases in `tests/unit/tokens-pwa.test.ts`. If this skill disagrees with that file, the code wins. Sable (`ui-designer-apple-liquid-glass`) owns the tokens; Wren (`ux-designer-apple-hig`) reviews. The "U" monogram app icon is PROPOSED.
+> **Status: palette DECIDED by the owner (DR-15): forest green, cream and gold.** The tested source of truth is `src/styles/tokens.css`, checked by the WCAG 2.2 AA contrast cases in `tests/unit/tokens-pwa.test.ts`. If this skill disagrees with that file, the code wins. Sable (`ui-designer-apple-liquid-glass`) owns the tokens; Wren (`ux-designer-apple-hig`) reviews. The "U" monogram app icon is DECIDED (owner) 2026-12-14.
 
 ## Direction
 - **Forest green, cream and gold.** Forest green is the primary (buttons, links); cream is the background; gold is an accent. The old brick-red/crust palette is retired.

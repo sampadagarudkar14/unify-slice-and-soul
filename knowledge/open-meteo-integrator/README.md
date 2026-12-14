@@ -11,7 +11,7 @@ Read this folder before answering any weather question, and prefer it over memor
 | `docs/geocoding-api.md` | Setting store coordinates once, or if anyone proposes per-customer weather (privacy trade-off). |
 | `examples/README.md` | Before writing weather code: shows the URL builder, the delivery/menu rules, the real fixture and the test run log. |
 | `examples/forecast-url.mjs` | Template for the server-side request builder in a Netlify Function. |
-| `examples/delivery-rules.mjs` | Template for ETA buffers and menu-mood suggestions (thresholds are PROPOSED). |
+| `examples/delivery-rules.mjs` | Template for ETA buffers and menu-mood suggestions (buffers DR-20 and menu mood DR-36 are owner-decided). |
 
 ## Rules to remember
 - Call Open-Meteo only from a Netlify Function, with a 15-30 minute cache per store. Weather must never block ordering.

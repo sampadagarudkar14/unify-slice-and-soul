@@ -12,6 +12,6 @@ Remy owns personalized recommendations, loyalty rules, order-history insights an
 | `examples/recommendations.mjs` + `recommendations.test.mjs` | Reference post-processor: never trust model IDs or prices. |
 | `examples/README.md` | Hand calculation and the recorded test run. |
 
-Related: `docs/04-claude-api.md`, `docs/10-accessibility-performance-testing-analytics.md`, `docs/11-business-model.md`, `docs/01-open-meteo-weather-api.md` (weather inputs need the Open-Meteo credit), `docs/decisions.md` (DR-11 is open: model per feature, loyalty rules, analytics/consent).
+Related: `docs/04-claude-api.md`, `docs/10-accessibility-performance-testing-analytics.md`, `docs/11-business-model.md`, `docs/01-open-meteo-weather-api.md` (weather inputs need the Open-Meteo credit), `docs/decisions.md` (DR-11 is split and decided: Haiku for recommendations DR-39, loyalty DR-35, opt-in personalization DR-37, menu mood DR-36, all DECIDED (owner) 2026-12-14).
 
 Decisions for the owner that Remy must not make: loyalty mechanic and reward cap, churn window and RFM segment actions, which KPIs are reported, analytics tool and consent approach, data retention periods, and the model used for recommendations.

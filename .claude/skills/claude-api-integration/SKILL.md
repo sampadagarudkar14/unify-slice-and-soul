@@ -27,7 +27,7 @@ export const RECOMMEND_ALIAS = "haiku";  // DR-39
 export const MAX_TOKENS = { recommend: 400, agentChat: 2000 }; // DR-27
 ```
 - Unknown alias, `inherit` or missing → default, plus an admin warning. Use exact IDs only; never add date suffixes.
-- Per route (DR-39, PROPOSED): **recommendations use Haiku 5.5**; the Agents page uses each agent's own alias from `docs/agent-brains.md`. There is **no free-form customer chat** in v1 (DR-34).
+- Per route (DR-39, DECIDED (owner) 2026-12-14): **recommendations use Haiku 5.5**; the Agents page uses each agent's own alias from `docs/agent-brains.md`. There is **no free-form customer chat** in v1 (DR-34).
 - Prices per MTok (input/output): Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 from $0.10/$0.50.
 
 ## Every request
@@ -59,7 +59,7 @@ export const MAX_TOKENS = { recommend: 400, agentChat: 2000 }; // DR-27
 - The system prompt, model, tools, `max_tokens` and paths are chosen by the server; the browser sends only agent name, conversation ID and message text.
 
 ## Budgets and limits (layered, DR-27)
-Limits are DECIDED; the dollar amounts are the owner-approved proposal and stay **OPEN** until billing is approved.
+Limits and amounts are DECIDED (owner) 2026-12-14, and enforced in the database. Paid AI stays **off** until the owner approves billing.
 1. Anthropic workspace spend limit **$5/month**: the hard ceiling even if daily caps would allow more.
 2. App-level caps in Postgres (`usage_counters`, never in Blobs; positive-only, never reset): global **$0.60/day**; per customer **$0.02/day** (max 20 recommendation requests); Agents page **$0.50/day** (max 40 chat turns, each reserved at $0.10). Reserve with `ai_reserve` before the call, record with `ai_record_cost` from the response `usage`.
 3. Netlify `rateLimit` on the two AI routes.

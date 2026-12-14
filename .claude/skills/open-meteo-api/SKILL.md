@@ -62,6 +62,6 @@ Variable table, WMO codes and the ETA buffer table: see [reference.md](reference
 - `precipitation_probability` comes from ~27 km ensemble models; treat it as a hint.
 - Hail codes 96/99 come only from some models.
 - No severe-weather alert feed is included; do not claim to give storm warnings.
-- ETA buffers follow DR-20 (wet +5, severe +15, hazard +20, wind-only capped at +5, no scooter warnings); the weather→menu-mood mapping is DR-36 (PROPOSED).
+- ETA buffers follow DR-20 (wet +5, severe +15, hazard +20, wind-only capped at +5, no scooter warnings); the weather→menu-mood mapping is DR-36 (DECIDED (owner) 2026-12-14).
 
 Sources: https://open-meteo.com/en/docs, https://open-meteo.com/en/terms, https://open-meteo.com/en/licence, https://open-meteo.com/en/pricing, https://github.com/open-meteo/open-meteo; `docs/01-open-meteo-weather-api.md`, `docs/decisions.md` (DR-01, DR-16, DR-19, DR-20, DR-36), `netlify/lib/weather.ts`

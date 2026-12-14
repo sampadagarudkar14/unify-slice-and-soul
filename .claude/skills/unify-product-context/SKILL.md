@@ -27,7 +27,7 @@ Customer segments (students, families, local workers, accessibility-dependent cu
 2. **Profiles**: Supabase account (email/password or Google), saved details.
 3. **Recommendations**: Claude (Haiku 5.5, DR-39) suggests real menu item IDs as buffered JSON; order history is used only after the customer opts in (DR-37). Never recommend against stated dietary flags. No free-form customer chat (DR-34). Paid AI is off until the owner approves billing (DR-27).
 4. **Order history**: the customer's own orders only (RLS).
-5. **Loyalty**: 1 point per whole dollar after pickup; 50 points = $5 off the next order (DR-35, PROPOSED defaults).
+5. **Loyalty**: 1 point per whole dollar after pickup; 50 points = $5 off the next order (DR-35).
 6. **Engagement**: re-engagement offers (opt-in), install instructions after the first order (DR-22); no push notifications in v1 (DR-21).
 7. **Analytics**: first-party KPIs from order data (`retention-analytics` skill).
 8. **Weather-aware pickup times**: ETA buffers (DR-20) and "menu mood" (DR-36) from Open-Meteo for the Boca Raton prototype location (DR-16), cached; weather never blocks ordering (`open-meteo-api` skill).
@@ -60,17 +60,18 @@ AOV, order frequency, repeat purchase rate, 30/60/90-day retention, CLV, loyalty
 | DR-01 | Open-Meteo free API, non-commercial academic use; CC BY 4.0 credit "Weather data by Open-Meteo.com" | DECIDED |
 | DR-02, DR-28 | Netlify Free plan; no purchases without explicit owner approval; 15 credits per production deploy | DECIDED |
 | DR-03, DR-24 | Supabase Auth (email/password + Google); roles `user` / `super_admin` only; publishable key only, **no secret key anywhere**; privileged writes via `security definer` RPCs | DECIDED |
-| DR-04 | Supabase Free; built-in email (~2/hour) for academic testing; custom SMTP before real users | DECIDED · SMTP provider OPEN |
+| DR-04 | Supabase Free; built-in email (~2/hour) for academic testing; custom SMTP only before real customers (no provider decision needed now) | DECIDED (owner) 2026-12-14 |
 | DR-05, DR-25 | Approve commits straight to `main` after human approval; max two a day; base-SHA check; branch + PR is only an upgrade path | DECIDED |
 | DR-06, DR-07 | Fine-grained PAT (`GITHUB_TOKEN`); Claude key in a separate low-limit workspace | ADOPTED / DECIDED |
 | DR-08 | Vite + React + TypeScript | DECIDED |
 | DR-14 | **Build authorized** (supersedes DR-13 "no code") | DECIDED |
-| DR-15 | Palette forest green, cream and gold | DECIDED |
-| DR-23 | Approve needs a real sign-in within 10 min, from `auth.sessions` (never JWT `iat`) | DECIDED |
+| DR-15 | Palette forest green, cream and gold; "U" monogram icon | DECIDED (palette 2026-12-13, icon 2026-12-14) |
+| DR-23 | Approve needs a real sign-in within 10 min, from `auth.sessions` (never JWT `iat`) | DECIDED (owner) 2026-12-14 |
 | DR-26 | Agents may change only `.md` / `.json` text files under `src/content/` | DECIDED |
-| DR-27 | Paid AI off by default; proposed budget $5/month workspace, $0.60/day global, $0.02/day per customer, $0.50/day Agents page | DECIDED (off) · amounts OPEN |
-| DR-31 | `audit_log` append-only; hash chain not built (known limitation) | PROPOSED |
-| DR-34–DR-39 | No customer chat; loyalty; menu mood; opt-in personalization; CSP; Haiku for recommendations | PROPOSED |
+| DR-27 | Budget approved and enforced: $5/month workspace, $0.60/day global, $0.02/day per customer, $0.50/day Agents page; paid AI stays off until the owner approves billing | DECIDED (owner) 2026-12-14 |
+| DR-31 | `audit_log` append-only; tamper-evident hash chain not built (known limitation) | DECIDED (owner) 2026-12-14 |
+| DR-29, DR-35, DR-36, DR-37, DR-39 | `/agents` route for the super admin; loyalty; menu mood; opt-in personalization; Haiku for recommendations | DECIDED (owner) 2026-12-14 |
+| DR-34, DR-38 | No customer chat; CSP `connect-src` from the exact Supabase host | PROPOSED |
 
 Always re-read `docs/decisions.md`; it wins over this summary.
 
