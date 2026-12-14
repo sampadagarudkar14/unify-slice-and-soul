@@ -3,6 +3,8 @@
 export interface ServerConfig {
   supabaseUrl: string | null;
   supabasePublishableKey: string | null;
+  /** Server key first, then the browser's VITE_ copy if it differs (both public, RLS still applies). */
+  supabasePublishableKeys: string[];
   anthropicApiKey: string | null;
   github: { token: string | null; owner: string; repo: string; branch: string };
   openMeteoBaseUrl: string;
@@ -50,6 +52,7 @@ export function readConfig(env: Record<string, string | undefined> = process.env
   return {
     supabaseUrl: normalizeSupabaseUrl(clean(env.SUPABASE_URL)) ?? normalizeSupabaseUrl(clean(env.VITE_SUPABASE_URL)),
     supabasePublishableKey: clean(env.SUPABASE_PUBLISHABLE_KEY) ?? clean(env.VITE_SUPABASE_PUBLISHABLE_KEY),
+    supabasePublishableKeys: [...new Set([clean(env.SUPABASE_PUBLISHABLE_KEY), clean(env.VITE_SUPABASE_PUBLISHABLE_KEY)].filter((k): k is string => !!k))],
     anthropicApiKey: clean(env.ANTHROPIC_API_KEY),
     github: {
       token: clean(env.GITHUB_TOKEN),

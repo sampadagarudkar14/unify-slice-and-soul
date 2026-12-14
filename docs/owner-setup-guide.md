@@ -147,3 +147,6 @@ Unify now shows the reason in red ("Sign-in did not finish: …"). You can also 
 
 ## Troubleshooting: "Order not placed. Sign-in is not set up yet"
 The order Function could not read the Supabase settings. Since 2026-12-14 the Functions also accept the `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` values, and a URL pasted with a path (`/rest/v1/`). Netlify Functions only see variables that existed **when the site was last deployed**, so after any change to environment variables run **Deploys → Trigger deploy → Clear cache and deploy project**. In each variable's settings, the **Functions** scope must be ticked (or "All scopes").
+
+## Troubleshooting: "Order not placed. You do not have access to this."
+The order Function verified your sign-in but could not read your profile with the server's Supabase key. Make `SUPABASE_PUBLISHABLE_KEY` exactly the same value as `VITE_SUPABASE_PUBLISHABLE_KEY` (the `sb_publishable_…` key from Supabase **Project Settings → API Keys**), then **Trigger deploy → Clear cache and deploy project**. Since 2026-12-14 the Functions also retry with the browser key, and Netlify **Logs → Functions → orders** shows `role_lookup_failed:<code>` if it still fails.

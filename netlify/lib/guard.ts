@@ -44,16 +44,27 @@ export async function guard(
   let claims: AccessClaims;
   try {
     token = bearerToken(req);
-    claims = await verifyAccessToken(token, { supabaseUrl: config.supabaseUrl, keys: deps.keys, publishableKey: config.supabasePublishableKey });
+    claims = await verifyAccessToken(token, { supabaseUrl: config.supabaseUrl, keys: deps.keys, publishableKey: config.supabasePublishableKeys?.length ? config.supabasePublishableKeys : (config.supabasePublishableKey ?? undefined) });
   } catch (err) {
     logDenied(opts.route, err instanceof HttpError ? err.code : 'unauthorized', ip);
     throw err instanceof HttpError ? err : new HttpError(401, 'unauthorized');
   }
 
-  const db = (deps.makeDb ?? userDb)(config.supabaseUrl, config.supabasePublishableKey, token);
-  const { data, error } = await db.from('profiles').select('role').eq('id', claims.sub).maybeSingle();
-  if (error || !data) {
-    logDenied(opts.route, 'role_lookup_failed', ip);
+  // The role is read with the caller's JWT under RLS. If Supabase rejects the server's
+  // publishable key (for example a mistyped or rotated SUPABASE_PUBLISHABLE_KEY), retry with
+  // the browser's key. Both are public keys; RLS decides what the caller can read.
+  const keys = config.supabasePublishableKeys?.length ? config.supabasePublishableKeys : [config.supabasePublishableKey];
+  let db: SupabaseClient | null = null;
+  let data: { role: string } | null = null;
+  let lastError = 'no_profile_row';
+  for (const key of keys) {
+    const candidate = (deps.makeDb ?? userDb)(config.supabaseUrl, key, token);
+    const res = await candidate.from('profiles').select('role').eq('id', claims.sub).maybeSingle();
+    if (!res.error) { db = candidate; data = res.data as { role: string } | null; lastError = 'no_profile_row'; break; }
+    lastError = `db_${res.error.code ?? 'error'}`;
+  }
+  if (!db || !data) {
+    logDenied(opts.route, `role_lookup_failed:${lastError}`, ip);
     throw new HttpError(403, 'forbidden'); // fail closed
   }
   const role = data.role === 'super_admin' ? 'super_admin' : 'user';
