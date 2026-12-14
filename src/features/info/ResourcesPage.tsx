@@ -12,7 +12,7 @@ export default function ResourcesPage() {
       {resources.groups.map((g) => (
         <section key={g.title} className="card">
           <h2>{g.title}</h2>
-          <ul style={{ margin: 0 }}>
+          <ul className="link-list">
             {g.links.map((l) => {
               const href = safeHref(l.href);
               return <li key={l.href}>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{l.label}</a> : l.label}</li>;

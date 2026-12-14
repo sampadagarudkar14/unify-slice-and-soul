@@ -206,3 +206,7 @@ th, td { text-align: left; padding: var(--space-2); border-bottom: 1px solid var
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Stacked links in lists get full touch targets (WCAG 2.5.8, HIG 44 px) */
+.link-list { list-style: none; padding: 0; margin: 0; }
+.link-list a { display: inline-flex; align-items: center; min-height: var(--target-min); }
