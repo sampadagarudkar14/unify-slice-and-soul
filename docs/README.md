@@ -45,3 +45,8 @@ Every topic file uses the same sections: Summary → Verified facts → Practica
 
 ## Security note
 No credentials were used or committed during research. All keys, tokens and secrets must be entered by the owner directly in the Netlify, Supabase, Anthropic, Open-Meteo and GitHub dashboards, never in this repository.
+
+## Build stage (2026-12-13/14)
+- [owner-setup-guide.md](owner-setup-guide.md): what the owner does in Supabase, Google Cloud, Netlify, Anthropic and GitHub.
+- [professor-requirements-checklist.md](professor-requirements-checklist.md): requirement-by-requirement status.
+- [agent-contributions.md](agent-contributions.md): honest record of which agent did what.
