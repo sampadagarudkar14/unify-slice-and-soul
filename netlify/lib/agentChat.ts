@@ -8,7 +8,7 @@ import { HttpError } from './http';
 import { anthropicEnvSummary } from './env';
 import { estimateCostMicros, MAX_TOKENS, resolveModel } from './models';
 import { checkProposal, reviewFlags, type ProposedChange } from './pathPolicy';
-import { headSha, listContentFiles, readFileAt, type Repo } from './github';
+import { GitHubError, headSha, listContentFiles, readFileAt, type Repo } from './github';
 
 export const GUARD_PREAMBLE = [
   "You are running inside Unify's Agents page for the Slice & Soul owner (the super admin).",
@@ -197,8 +197,14 @@ export function chatErrorCode(err: unknown): string {
   const status = e?.status;
   const type = e?.error?.error?.type;
   const text = `${e?.error?.error?.message ?? ''} ${e?.message ?? ''}`;
+  // The GitHub read of src/content/ runs before Claude is called; its 401/403 means GITHUB_TOKEN,
+  // not the AI key, was rejected.
+  if (err instanceof GitHubError) {
+    console.warn(JSON.stringify({ event: 'agent_chat_error', source: 'github', status: status ?? null }));
+    return status === 401 || status === 403 ? 'github_rejected' : 'agent_failed';
+  }
   const auth = status === 401 || status === 403 ? { ai_env: anthropicEnvSummary() } : {};
-  console.warn(JSON.stringify({ event: 'agent_chat_error', status: status ?? null, type: type ?? null, ...auth }));
+  console.warn(JSON.stringify({ event: 'agent_chat_error', source: 'claude', status: status ?? null, type: type ?? null, ...auth }));
   if (status === 429) return 'ai_rate_limited';
   if (status === 529) return 'ai_overloaded';
   if (status === 401 || status === 403) return 'ai_key_rejected';

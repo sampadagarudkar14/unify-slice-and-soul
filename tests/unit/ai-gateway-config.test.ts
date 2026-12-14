@@ -53,3 +53,15 @@ describe('AI diagnostics never log secrets', () => {
     warn.mockRestore();
   });
 });
+
+describe('GitHub errors are not reported as AI key errors', () => {
+  it('a GitHub 401/403 maps to github_rejected', async () => {
+    const { GitHubError } = await import('../../netlify/lib/github');
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect(chatErrorCode(new GitHubError('GitHub GET /git/ref failed', 401))).toBe('github_rejected');
+    expect(chatErrorCode(new GitHubError('GitHub GET /git/ref failed', 403))).toBe('github_rejected');
+    expect(chatErrorCode(new GitHubError('GitHub read failed', 500))).toBe('agent_failed');
+    expect(warn.mock.calls[0][0]).toContain('"source":"github"');
+    warn.mockRestore();
+  });
+});

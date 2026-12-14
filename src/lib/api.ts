@@ -52,6 +52,7 @@ export const ERROR_TEXT: Record<string, string> = {
   stale_base: 'The site changed since this proposal was made. Ask the agent again.',
   policy_violation: 'The proposal breaks the content-only rule and was blocked.',
   github_not_configured: 'GitHub is not connected yet (owner setup step).',
+  github_rejected: 'GitHub rejected GITHUB_TOKEN (expired, wrong or missing access). Make a new token (owner setup guide, Part F).',
   ai_not_configured: 'The Claude API key is not set yet (owner setup step).',
   request_cap: 'Daily request limit reached.',
   user_budget: 'Your daily AI budget is used up.',
