@@ -23,7 +23,7 @@
   --ss-light-on-gold: #14241B;
   --ss-light-danger: #A1261B;
   --ss-light-focus: #0B57D0;
-  --ss-light-border: #8A9A8E;        /* 3:1 on cream for input borders */
+  --ss-light-border: #7A8B7F;        /* >= 3:1 on cream for input borders (tested) */
   --ss-light-glass-tint: rgb(250 246 236 / 0.88);
 
   /* Dark primitives */
