@@ -132,7 +132,7 @@ At this point Unify works **without any paid AI**: menu, offline menu, ordering,
 - [ ] A normal (non-admin) account cannot open **Agents** or **Business**.
 
 ## Also on your list
-- Update `CLAUDE.md` rule 7 ("do not start implementation") to say that the build was authorized on 2026-12-13 (DR-14). The orchestrator left this to you, because `CLAUDE.md` governs the agents themselves.
+- Part G (agent-approved change) needs Parts E and F, so it waits until you approve AI billing.
 - Supabase Free projects **pause after about 7 days without activity**. Open the site, or restore the project from the dashboard, before a demo.
 
 Sources: https://supabase.com/docs/guides/auth/social-login/auth-google, https://supabase.com/docs/guides/auth/redirect-urls, https://supabase.com/docs/guides/getting-started/api-keys, https://supabase.com/docs/guides/auth/signing-keys, https://docs.netlify.com/build/environment-variables/overview/, https://docs.netlify.com/build/environment-variables/secrets-controller/, https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens, https://platform.claude.com/docs/en/api/rate-limits; `docs/decisions.md`, `.claude/skills/supabase-auth/SKILL.md`, `.claude/skills/netlify-serverless-patterns/SKILL.md`, `.claude/skills/github-commit-flow/SKILL.md`
