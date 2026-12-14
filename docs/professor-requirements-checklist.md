@@ -3,7 +3,7 @@
 ## Submission status (2026-12-14)
 - **Verified live by the owner:** deployment on Netlify, email sign-in, profiles, super_admin access, Agents page, ordering, order history, pickup status, loyalty points, Business dashboard.
 - **Verified here by tests only (mocks, not production):** 140 Vitest, 9 Playwright phone tests (axe, offline), 57 SQL checks, function bundling.
-- **Not yet done (owner):** make the site publicly visible (Netlify visitor protection), Google sign-in check, AI route for the Agents page (DR-40, Netlify AI Gateway, zero cost), one live agent-approved change with screenshots (§15), real-phone install/offline check (§14), hand-in (§16).
+- **Not yet done (owner):** make the site publicly visible (Netlify visitor protection), Google sign-in check, AI route for the Agents page (DR-40 approved: delete `ANTHROPIC_API_KEY`, run the budget SQL, redeploy), one live agent-approved change with screenshots (§15), real-phone install/offline check (§14), hand-in (§16).
 
 > Maintained by the orchestrator. Last checked 2026-12-14 on branch `claude/friendly-wozniak-zivhtv`. Status: **Done** (verified in this repo), **Owner** (needs the owner's manual action), **Partial**.
 
