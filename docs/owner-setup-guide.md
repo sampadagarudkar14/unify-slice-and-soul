@@ -40,7 +40,7 @@ The app was built on the branch `claude/friendly-wozniak-zivhtv`. Netlify deploy
 7. Go to **Authentication → Sign In / Providers**:
    - **Email:** enabled, with **Confirm email** on.
    - **Google:** click it and copy the **Callback URL (for OAuth)** into your note. Leave this page open; you finish it in Part B step 6.
-8. Email limits: Supabase's built-in email sends only about **2 emails per hour**. That is fine for your own testing. Before other people sign up, set up custom SMTP under **Authentication → Emails → SMTP Settings**. The provider choice is still your decision (DR-04).
+8. Email: you decided to use Supabase's **built-in email** for academic testing (DR-04). It sends only about **2 emails per hour**, so test sign-ups slowly. Nothing to configure here.
 
 ## Part B. Google sign-in (15 min)
 1. Go to https://console.cloud.google.com/ and create a project named `Unify` (no billing needed).
@@ -88,8 +88,8 @@ Never add `SUPABASE_SECRET_KEY`, a service-role key or a Netlify API token: Unif
 
 At this point Unify works **without any paid AI**: menu, offline menu, ordering, order history, rewards, rule-based recommendations, weather-aware pickup times and the Business dashboard.
 
-## Part E. Claude API with a hard budget (10 min, optional; needs your budget approval)
-Paid AI is **off** by default (DR-27). Proposed minimal budget, for your approval: a **$5/month** Anthropic workspace limit; in the app, at most **$0.60/day** in total, **$0.02/day** per customer and **$0.50/day** for the Agents page.
+## Part E. Claude API with a hard budget (LATER: skip until you approve billing)
+**Do not do this part yet.** Paid AI stays **off** until you explicitly approve billing (DR-27). The app is fully usable without it. The approved safeguards are already enforced by the database: a **$5/month** Anthropic workspace limit (set in step 2); in the app at most **$0.60/day** in total, **$0.02/day** per customer and **$0.50/day** for the Agents page.
 1. Go to https://platform.claude.com/ (Anthropic Console). Create a **workspace** named `unify-prototype`.
 2. In that workspace, open **Limits** and set a **spend limit of $5 per month** (or less).
 3. In the same workspace, open **API keys → Create key** (name `unify-netlify`). Copy it **straight into Netlify** as `ANTHROPIC_API_KEY` with **Contains secret values** ticked. Close the dialog without saving the key anywhere else.

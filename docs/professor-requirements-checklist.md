@@ -40,7 +40,7 @@
 | Max two approvals per day | Done | `approve_daily_cap ≤ 2`; SQL C46–C47 |
 | Presentation content only; blocked areas | Done | `pathPolicy.ts` + `proposal_path_ok`; unit tests + SQL C36–C37 |
 | Commits to `main` with validation, audit log, rollback protection | Done | base-SHA check (409), `force:false`, `audit_log`, Netlify rollback steps |
-| AI spend limits and kill switches; paid AI off by default | Done (code) / Owner (budget) | `app_settings` flags default false; SQL C26, C32–C33; budget is DR-27 (OPEN) |
+| AI spend limits and kill switches; paid AI off by default | Done | `app_settings` flags default false; budget caps enforced in SQL (C26, C32–C33); amounts approved, billing not yet approved (DR-27) |
 | No purchases | Done | Free plans only (DR-02, DR-04, DR-28) |
 
 ## Deploy, test, demo, hand-in (steps 13–16)
@@ -50,6 +50,11 @@
 | Test on real iPhone/Android, offline, install | Owner | Guide Part H (emulated phones already pass) |
 | One change made from the Agents page (screenshots) | Owner | Guide Part G |
 | Hand in URL, folders, screenshots | Owner | After deploy |
+
+## Known limitations
+- **Tamper-evident audit log (DR-31):** `audit_log` is append-only and written only by SQL functions, but it is not hash-chained or HMAC-signed, so a database owner could alter past rows undetected. Optional upgrade; it does not block deployment.
+- **Email:** Supabase built-in email (about 2 emails/hour) is used for academic testing (DR-04). Set up custom SMTP before real customers.
+- **Paid AI:** off until the owner approves billing; recommendations fall back to rule-based suggestions.
 
 ## Proposed performance budgets (PROPOSED, part of C-11)
 LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 at p75 on mobile; initial JS ≤ 150 KB gzip (measured: 78.4 KB gzip entry, with Supabase lazy-loaded).
