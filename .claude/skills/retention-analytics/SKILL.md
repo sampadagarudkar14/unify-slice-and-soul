@@ -26,7 +26,7 @@ Owner: Remy (`personalization-analytics-engineer`). Definitions are standard ind
 | Cohort retention (monthly) | customers grouped by first-order month; % with ≥ 1 order in month N |
 | Churn | customer with no order in X days; X ≈ 3 × median inter-order gap (start at 60, owner decides) |
 | CLV (simple) | AOV × orders per year × gross margin % × expected lifetime (years) |
-| Loyalty redemption rate | points redeemed / points issued (same period or cohort) |
+| Loyalty redemption rate | points redeemed / points issued (same period or cohort). Rules (DR-35, PROPOSED defaults): 1 point per whole dollar, counted after pickup; 50 points = $5 off the next order |
 | Direct-order share | Unify orders / all orders across channels (needs owner's channel data) |
 | Delivery on-time rate | deliveries at or before promised ETA / total deliveries ("on time" tolerance is an owner decision) |
 | Conversion rate | sessions with a completed order / total sessions (consented analytics only) |
@@ -46,7 +46,7 @@ Money in integer cents; round only for display.
 `recommendation_shown`, `recommendation_added`, `install_prompt_shown`, `install_accepted`, `order_completed` (server-side, from orders), `pwa_launch` (from `start_url=/?source=pwa`). Payload: pseudonymous user ID, timestamp, route, app version. No free text.
 
 ## Personalisation guardrails
-- Recommendations use only the customer's own history and stated preferences, with consent.
+- Personalization is **opt-in** (DR-37): recommendations use the customer's own order history only after they switch on `profiles.personalize` (default off); otherwise they use menu, weather and stated preferences only.
 - Never recommend against stated dietary or allergen flags; explain "because you ordered X".
 - Marketing (RFM offers, push promos) only with marketing opt-in and frequency caps.
 

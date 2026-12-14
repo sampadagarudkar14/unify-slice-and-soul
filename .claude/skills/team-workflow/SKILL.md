@@ -64,7 +64,7 @@ Write "None" if there are none.
 
 ## Escalation rules
 Escalate to the orchestrator, who asks the owner, when a choice:
-- spends money or buys a subscription (DR-02, DR-13);
+- spends money, buys a subscription or turns on paid AI (DR-02, DR-27, DR-28);
 - changes a DECIDED or ADOPTED record in `docs/decisions.md`, or settles an OPEN one;
 - touches secrets, the `super_admin` role, the path allow/deny list, or the Approve → commit flow;
 - changes the scope (for example payments, commercial weather use);
@@ -76,6 +76,6 @@ Do not escalate routine engineering choices inside your own area; decide, record
 - Read your `knowledge/<agent>/` folder first; prefer it over memory; cite sources.
 - Stay in your lane. If a task belongs to another expert, say so in Open questions.
 - Never write, paste or commit secrets.
-- Current stage: no application code until the owner asks the orchestrator to build.
+- Current stage: the owner authorized the build (DR-14). Approved changes are committed to `main` after human approval; CLAUDE.md rule 7 still has the old wording until the owner updates it.
 
 Sources: `CLAUDE.md`, `docs/expert-roster.md`, `docs/00-methodology-agent-team.md`; https://code.claude.com/docs/en/sub-agents, https://www.anthropic.com/research/building-effective-agents

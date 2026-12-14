@@ -15,11 +15,12 @@ Small, correct worked examples. Node 22 built-ins only: no npm installs, no netw
 - Data licence: CC BY 4.0, "Weather data by Open-Meteo.com". Free API = non-commercial use only (DR-01).
 
 ## Thresholds are PROPOSED
-Every number in `PROPOSED_THRESHOLDS` (60% rain chance, 30 mph gusts, 88 °F / 60 °F feels-like, +0/+5/+15/+20 minutes) comes from the ASSUMPTION table in `docs/01-open-meteo-weather-api.md` §4.1 and §4.3. They are not validated against Slice & Soul delivery times. Approving them, and whether the app may pause scooter delivery, are **owner decisions**.
+Every number in `PROPOSED_THRESHOLDS` (60% rain chance, 30 mph gusts, 88 °F / 60 °F feels-like, +0/+5/+15/+20 minutes) comes from the ASSUMPTION table in `docs/01-open-meteo-weather-api.md` §4.1 and §4.3; the owner adopted them in DR-20 and **decided** that wind-only delays are capped at +5 minutes and that there are no scooter-specific warnings (`pauseScooters` removed, C-20). The example mirrors `netlify/lib/weather.ts`.
 
-What the real data taught us: on 2026-12-13 evening, Boca Raton gusts reached 34-37 mph with dry skies. With a 30 mph gust rule, the app would add 15 minutes all evening. Tune the gust threshold with real rider feedback before launch.
+What the real data taught us: on 2026-12-13 evening, Boca Raton gusts reached 34-37 mph with dry skies. With the old rule (gusts → severe) the app added 15 minutes all evening; under DR-20 those gusts set `windy: true` and add only +5. Tune the gust threshold with real rider feedback before launch.
 
 ## Run log
 | Date | Command (from this folder) | Result |
 |---|---|---|
 | 2026-12-13 | `node --test` (Node v22.23.5) | 19 tests, 19 pass, 0 fail (7 in `forecast-url.test.mjs`, 12 in `delivery-rules.test.mjs`) |
+| 2026-12-14 | `node --test knowledge/open-meteo-integrator/examples/*.test.mjs` (Node v22.23.5), after the DR-20 wind cap | 21 tests, 21 pass, 0 fail (7 + 14) |

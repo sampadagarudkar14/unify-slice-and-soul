@@ -31,8 +31,8 @@ export const config: Config = { path: "/api/weather", method: "GET" };
 ## Pick the mode
 | Mode | Limit | Use at Unify |
 |---|---|---|
-| Synchronous | **60 s**, 6 MB buffered payload | Orders, weather, approve/commit |
-| Streaming (return a `ReadableStream`; pass an upstream SSE `res.body` through with `content-type: text/event-stream`) | **60 s**, 20 MB | Claude chat and recommendations |
+| Synchronous | **60 s**, 6 MB buffered payload | Orders, weather, **recommendations (buffered JSON, C-13)**, approve/commit |
+| Streaming (return a `ReadableStream`; pass an upstream SSE `res.body` through with `content-type: text/event-stream`) | **60 s**, 20 MB | Agents-page chat only (`/api/agent-chat`, server timeout 50 s) |
 | Background (`config.background: true`) | **15 min**, returns `202` immediately, 256 KB payload, retried after 1 and 2 min | Long agent work; must be **idempotent**; write results to Supabase |
 | Scheduled (`config.schedule`, UTC cron or `@hourly`) | **30 s**, production deploys only | Optional weather cache warm-up |
 | Edge functions | 50 ms CPU | Not for Claude or Supabase logic |

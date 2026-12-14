@@ -19,9 +19,9 @@ test('has the members Chromium needs to offer install', () => {
   assert.equal(manifest.prefer_related_applications, undefined);
 });
 
-test('colours follow the design-system tokens (brand brick, crust background)', () => {
-  assert.equal(manifest.theme_color, '#9E3B26');
-  assert.equal(manifest.background_color, '#FBF4EA');
+test('colours follow the design-system tokens (forest green brand, cream background, DR-15)', () => {
+  assert.equal(manifest.theme_color, '#1E5631');
+  assert.equal(manifest.background_color, '#FAF6EC');
 });
 
 test('missing 512 icon is an error', () => {
