@@ -61,15 +61,21 @@ async function verifyLegacyWithSupabase(
 
 export async function verifyAccessToken(
   token: string,
-  opts: { supabaseUrl: string; keys?: JWTVerifyGetKey; publishableKey?: string; fetchImpl?: typeof fetch },
+  opts: { supabaseUrl: string; keys?: JWTVerifyGetKey; publishableKey?: string | string[]; fetchImpl?: typeof fetch },
 ): Promise<AccessClaims> {
   let payload: JWTPayload;
   let alg: string | undefined;
   try { alg = decodeProtectedHeader(token).alg; } catch { throw new HttpError(401, 'unauthorized'); }
   try {
     if (alg === 'HS256') {
-      if (!opts.publishableKey) throw new Error('no_key');
-      payload = await verifyLegacyWithSupabase(token, { supabaseUrl: opts.supabaseUrl, publishableKey: opts.publishableKey, fetchImpl: opts.fetchImpl });
+      const apiKeys = [opts.publishableKey ?? []].flat().filter(Boolean);
+      if (!apiKeys.length) throw new Error('no_key');
+      let verified: JWTPayload | null = null;
+      for (const publishableKey of apiKeys) {
+        try { verified = await verifyLegacyWithSupabase(token, { supabaseUrl: opts.supabaseUrl, publishableKey, fetchImpl: opts.fetchImpl }); break; } catch { /* try the next public key */ }
+      }
+      if (!verified) throw new Error('rejected');
+      payload = verified;
     } else
     ({ payload } = await jwtVerify(token, opts.keys ?? remoteJwks(opts.supabaseUrl), {
       issuer: `${opts.supabaseUrl}/auth/v1`,

@@ -238,4 +238,22 @@ begin
   raise notice 'PASS C53 RLS enabled on every public table';
 end $$;
 
+begin;
+-- The super_admin is also a customer: a $14 pickup order, history, pickup and points (2026-12-14).
+select pg_temp.check((pg_temp.val_as('authenticated', :'S_FRESH',
+  $q$select public.place_order('[{"id":"margherita","qty":1}]', '30000000-0000-0000-0000-000000000099')$q$) ->> 'total_cents')::int = 1400,
+  'C60 super_admin can place a $14 pickup order');
+select pg_temp.check(pg_temp.val_as('authenticated', :'S_FRESH',
+  $q$select to_jsonb(count(*)) from public.orders where idempotency_key = '30000000-0000-0000-0000-000000000099'$q$) = '1',
+  'C61 super_admin sees the order in history');
+select pg_temp.val_as('authenticated', :'S_FRESH', format($q$select to_jsonb(public.advance_order_status(%L, 'preparing'))$q$,
+  (select id from public.orders where idempotency_key = '30000000-0000-0000-0000-000000000099')));
+select pg_temp.val_as('authenticated', :'S_FRESH', format($q$select to_jsonb(public.advance_order_status(%L, 'ready'))$q$,
+  (select id from public.orders where idempotency_key = '30000000-0000-0000-0000-000000000099')));
+select pg_temp.val_as('authenticated', :'S_FRESH', format($q$select to_jsonb(public.advance_order_status(%L, 'picked_up'))$q$,
+  (select id from public.orders where idempotency_key = '30000000-0000-0000-0000-000000000099')));
+select pg_temp.check((pg_temp.val_as('authenticated', :'S_FRESH', $q$select public.my_loyalty()$q$) ->> 'available')::int = 14,
+  'C62 super_admin earns 14 points after pickup');
+commit;
+
 \echo 'ALL SQL SECURITY CHECKS PASSED'

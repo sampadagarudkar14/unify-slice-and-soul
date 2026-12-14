@@ -55,3 +55,25 @@ describe('legacy HS256 tokens are verified by Supabase Auth', () => {
     await expect(verifyAccessToken(await sign({ sub: 'u1' }), { supabaseUrl: URL_ })).rejects.toMatchObject({ status: 401 });
   });
 });
+
+describe('guard role lookup with a rejected server key', () => {
+  it('retries with the browser key, and still fails closed when no key works', async () => {
+    const { generateKeyPair, exportJWK, createLocalJWKSet } = await import('jose');
+    const { guard } = await import('../../netlify/lib/guard');
+    const { privateKey, publicKey } = await generateKeyPair('ES256');
+    const keys = createLocalJWKSet({ keys: [{ ...(await exportJWK(publicKey)), alg: 'ES256', kid: 'k' }] });
+    const token = await new SignJWT({ role: 'authenticated', sub: 'admin-1' }).setProtectedHeader({ alg: 'ES256', kid: 'k' })
+      .setIssuer(`${URL_}/auth/v1`).setAudience('authenticated').setIssuedAt().setExpirationTime('1h').sign(privateKey);
+    const request = () => new Request('https://unify.example/api/orders', { method: 'POST', headers: { Authorization: `Bearer ${token}` } });
+    const makeDb = (good: string) => ((_u: string, key: string) => ({
+      from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => key === good
+        ? { data: { role: 'super_admin' }, error: null }
+        : { data: null, error: { code: 'PGRST301', message: 'Invalid API key' } } }) }) }),
+    })) as never;
+    const config = readConfig({ SUPABASE_URL: URL_, SUPABASE_PUBLISHABLE_KEY: 'wrong', VITE_SUPABASE_PUBLISHABLE_KEY: 'right', URL: 'https://unify.example' });
+    const ok = await guard(request(), { route: 'orders', methods: ['POST'], access: { kind: 'user' } }, { config, keys, makeDb: makeDb('right') });
+    expect(ok.role).toBe('super_admin');
+    await expect(guard(request(), { route: 'orders', methods: ['POST'], access: { kind: 'user' } }, { config, keys, makeDb: makeDb('none') }))
+      .rejects.toMatchObject({ status: 403, code: 'forbidden' });
+  });
+});
