@@ -9,9 +9,11 @@ export default async (req: Request): Promise<Response> => {
   try {
     const { config, db } = await guard(req, { route: 'agent-chat', methods: ['POST'], access: { kind: 'super_admin' } });
     const input = validateChatBody(await readJsonBody(req, 16 * 1024));
-    if (!config.anthropicApiKey) throw new HttpError(503, 'ai_not_configured');
+    if (!config.anthropic) throw new HttpError(503, 'ai_not_configured');
     await reserveAgentBudget(db!);
-    const claude = new Anthropic({ apiKey: config.anthropicApiKey, maxRetries: 1 }) as unknown as ClaudeStreamer;
+    // Key and base URL are passed as a matched pair so no stray variable can mix them (DR-40).
+    const { apiKey, baseURL } = config.anthropic;
+    const claude = new Anthropic({ apiKey, authToken: null, baseURL, maxRetries: 1 }) as unknown as ClaudeStreamer;
     const signal = AbortSignal.timeout(50_000); // stay inside Netlify's 60 s streaming limit
     const repo = config.github.token ? { ...config.github, token: config.github.token } : null;
     const events = runAgentChat({ db: db!, claude, fetch, repo, input, signal });

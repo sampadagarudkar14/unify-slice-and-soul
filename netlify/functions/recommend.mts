@@ -12,8 +12,8 @@ export default async (req: Request): Promise<Response> => {
     const { config, db, claims } = await guard(req, { route: 'recommend', methods: ['POST'], access: { kind: 'user' } });
     const prefs = parsePrefs(await readJsonBody(req, 4 * 1024));
     const weather = await getWeather({ fetch, cache: blobsWeatherCache(), baseUrl: config.openMeteoBaseUrl, timeoutMs: 2000 });
-    const claude = config.anthropicApiKey
-      ? (new Anthropic({ apiKey: config.anthropicApiKey, maxRetries: 1, timeout: 20_000 }) as unknown as ClaudeLike)
+    const claude = config.anthropic
+      ? (new Anthropic({ apiKey: config.anthropic.apiKey, authToken: null, baseURL: config.anthropic.baseURL, maxRetries: 1, timeout: 20_000 }) as unknown as ClaudeLike)
       : null;
     const result = await recommend({ db: db!, userId: claims!.sub, mood: weather.promoMood, prefs, claude });
     return json(200, { ...result, attribution: weather.source === 'open-meteo' ? weather.attribution : null });

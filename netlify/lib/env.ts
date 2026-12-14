@@ -5,10 +5,66 @@ export interface ServerConfig {
   supabasePublishableKey: string | null;
   /** Server key first, then the browser's VITE_ copy if it differs (both public, RLS still applies). */
   supabasePublishableKeys: string[];
-  anthropicApiKey: string | null;
+  /** Claude credentials: the key and the base URL always come as one matched pair. */
+  anthropic: AnthropicConfig | null;
   github: { token: string | null; owner: string; repo: string; branch: string };
   openMeteoBaseUrl: string;
   siteUrl: string | null;
+}
+
+/** Where the Claude key came from (logged by name only, never the value). */
+export type AnthropicSource = 'netlify_ai_gateway_injected' | 'netlify_ai_gateway' | 'anthropic_direct';
+export interface AnthropicConfig {
+  apiKey: string;
+  baseURL: string;
+  source: AnthropicSource;
+}
+
+const ANTHROPIC_DIRECT = 'https://api.anthropic.com';
+
+/** A base URL is accepted only as plain https, no credentials; trailing slashes are removed. */
+export function safeHttpsBase(value: string | null): string | null {
+  if (!value) return null;
+  try {
+    const u = new URL(value);
+    if (u.protocol !== 'https:' || u.username || u.password || u.search || u.hash) return null;
+    return `${u.origin}${u.pathname}`.replace(/\/+$/, '');
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Netlify AI Gateway (DR-40). Docs: https://docs.netlify.com/build/ai-gateway/overview/
+ * 1. ANTHROPIC_API_KEY + ANTHROPIC_BASE_URL, the pair the Gateway injects at Function start.
+ * 2. NETLIFY_AI_GATEWAY_KEY + NETLIFY_AI_GATEWAY_URL, which the Gateway always injects and which
+ *    never collide with user-set variables. Used when a leftover ANTHROPIC_API_KEY (project or
+ *    team level) stopped Netlify from injecting the Anthropic pair.
+ * 3. A lone ANTHROPIC_API_KEY (an owner's own paid key) goes straight to Anthropic.
+ * A key is never sent to a base URL it did not come with.
+ */
+export function resolveAnthropic(env: Record<string, string | undefined>): AnthropicConfig | null {
+  const key = clean(env.ANTHROPIC_API_KEY);
+  const base = safeHttpsBase(clean(env.ANTHROPIC_BASE_URL));
+  if (key && base) return { apiKey: key, baseURL: base, source: 'netlify_ai_gateway_injected' };
+  const gwKey = clean(env.NETLIFY_AI_GATEWAY_KEY);
+  const gwBase = safeHttpsBase(clean(env.NETLIFY_AI_GATEWAY_URL));
+  if (gwKey && gwBase) return { apiKey: gwKey, baseURL: gwBase, source: 'netlify_ai_gateway' };
+  if (key && !clean(env.ANTHROPIC_BASE_URL)) return { apiKey: key, baseURL: ANTHROPIC_DIRECT, source: 'anthropic_direct' };
+  return null;
+}
+
+/** Non-secret summary of the AI variables, for the Function log when a call is rejected. */
+export function anthropicEnvSummary(env: Record<string, string | undefined> = process.env) {
+  const has = (k: string) => !!clean(env[k]);
+  return {
+    ANTHROPIC_API_KEY: has('ANTHROPIC_API_KEY'),
+    ANTHROPIC_BASE_URL: has('ANTHROPIC_BASE_URL'),
+    ANTHROPIC_AUTH_TOKEN: has('ANTHROPIC_AUTH_TOKEN'),
+    NETLIFY_AI_GATEWAY_KEY: has('NETLIFY_AI_GATEWAY_KEY'),
+    NETLIFY_AI_GATEWAY_URL: has('NETLIFY_AI_GATEWAY_URL'),
+    base_host: (() => { try { return new URL(resolveAnthropic(env)?.baseURL ?? '').hostname; } catch { return null; } })(),
+  };
 }
 
 const OPEN_METEO_HOSTS = new Set(['api.open-meteo.com', 'customer-api.open-meteo.com']);
@@ -53,7 +109,7 @@ export function readConfig(env: Record<string, string | undefined> = process.env
     supabaseUrl: normalizeSupabaseUrl(clean(env.SUPABASE_URL)) ?? normalizeSupabaseUrl(clean(env.VITE_SUPABASE_URL)),
     supabasePublishableKey: clean(env.SUPABASE_PUBLISHABLE_KEY) ?? clean(env.VITE_SUPABASE_PUBLISHABLE_KEY),
     supabasePublishableKeys: [...new Set([clean(env.SUPABASE_PUBLISHABLE_KEY), clean(env.VITE_SUPABASE_PUBLISHABLE_KEY)].filter((k): k is string => !!k))],
-    anthropicApiKey: clean(env.ANTHROPIC_API_KEY),
+    anthropic: resolveAnthropic(env),
     github: {
       token: clean(env.GITHUB_TOKEN),
       owner: clean(env.GITHUB_OWNER) ?? 'sampadagarudkar14',
