@@ -1,5 +1,10 @@
 # Professor's requirements checklist
 
+## Submission status (2026-12-14)
+- **Verified live by the owner:** deployment on Netlify, email sign-in, profiles, super_admin access, Agents page, ordering, order history, pickup status, loyalty points, Business dashboard.
+- **Verified here by tests only (mocks, not production):** 140 Vitest, 9 Playwright phone tests (axe, offline), 57 SQL checks, function bundling.
+- **Not yet done (owner):** make the site publicly visible (Netlify visitor protection), Google sign-in check, AI route for the Agents page (DR-40, Netlify AI Gateway, zero cost), one live agent-approved change with screenshots (§15), real-phone install/offline check (§14), hand-in (§16).
+
 > Maintained by the orchestrator. Last checked 2026-12-14 on branch `claude/friendly-wozniak-zivhtv`. Status: **Done** (verified in this repo), **Owner** (needs the owner's manual action), **Partial**.
 
 ## Team (guide §1, steps 6–11)
@@ -10,7 +15,7 @@
 | 13 knowledge folders with docs, examples and README | Done | 13 folders; 177/177 example tests pass |
 | `CLAUDE.md` explains the team, parallel experts, hand-offs through the orchestrator | Done | `CLAUDE.md` (rule 7 wording to update by the owner, DR-14) |
 | Brains (`docs/agent-brains.md`), with model IDs in one map | Done | `netlify/lib/models.ts` mirrors the table; the build checks models against the brains doc |
-| Step-10 interviews of architect, API, security and mobile experts | Owner (done) | Owner ran them; screenshots are the owner's |
+| Step-10 interviews of architect, API, security and mobile experts | Done | Ran as real subagents on 2026-12-13 (Theo, Skye, Ingrid, Juno), recorded in `docs/agent-interviews.md`; screenshots are the owner's |
 | Step 11: Supabase auth engineer + Supabase/Google setup | Partial | Agent exists; SQL and guide ready; dashboard steps: `docs/owner-setup-guide.md` Parts A–B |
 
 ## Build (step 12)
@@ -22,10 +27,10 @@
 | Profiles, personalized recommendations (with consent), loyalty | Done | `profiles.personalize`, `/api/recommend`, `loyalty_ledger`, `my_loyalty` |
 | Business analytics and intelligent automation | Done | `/business`: `business_kpis`, pickup queue, rule-based suggestions |
 | Weather-aware pickup estimates + future delivery planning (Open-Meteo, attribution) | Done | `/api/weather`, ETA buffer in orders, 48 h planning; credit on every weather view (e2e test 1) |
-| Email + Google authentication | Done (code) / Owner (config) | `SignInPage`; Google client set up in Part B |
+| Email + Google authentication | Email: verified live by owner · Google: Owner (config) | `SignInPage`; Google client set up in Part B |
 | Installable PWA, offline menu, install instructions after the first order | Done | manifest, `sw.js`, `offline.html`; e2e tests 5 and 8 |
 | No push notifications | Done | DR-21; no `push` handler (unit test) |
-| Super-admin Agents page: chat, previews (diffs), human approval, GitHub commit, redeploy | Done (code) / Owner (keys) | `/agents`, `/api/agent-chat`, `/api/agent-approve`, `/api/agent-deploy-status`; e2e test 7 |
+| Super-admin Agents page: chat, previews (diffs), human approval, GitHub commit, redeploy | Done (code, mocked e2e) · page and super_admin access verified live by owner · live chat blocked until AI route is set (DR-40) | `/agents`, `/api/agent-chat`, `/api/agent-approve`, `/api/agent-deploy-status`; e2e test 7 |
 | Agents, How It Works and Resources pages; docs links; GitHub link | Done | e2e test 9 |
 | `netlify.toml` and a README with env vars | Done | `netlify.toml`, `README.md` |
 | Real-browser QA | Done | 9 Playwright tests on iPhone 13 / Pixel 7 viewports with axe and offline |
@@ -46,7 +51,7 @@
 ## Deploy, test, demo, hand-in (steps 13–16)
 | Requirement | Status | Evidence |
 |---|---|---|
-| Deploy on Netlify; secrets entered by the owner; Deploy Previews off | Owner | Guide Part C; functions bundle and fail closed (`npm run check:functions`) |
+| Deploy on Netlify; secrets entered by the owner; Deploy Previews off | Done (live, owner-reported); site currently behind Netlify visitor protection | Guide Part C; functions bundle and fail closed (`npm run check:functions`) |
 | Test on real iPhone/Android, offline, install | Owner | Guide Part H (emulated phones already pass) |
 | One change made from the Agents page (screenshots) | Owner | Guide Part G |
 | Hand in URL, folders, screenshots | Owner | After deploy |

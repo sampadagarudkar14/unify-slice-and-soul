@@ -23,7 +23,7 @@
 | Remy, `personalization-analytics-engineer` | Knowledge: recommendations post-processor, KPI formulas | `recommendRules.ts`, `/api/recommend`, `business_kpis`, automation suggestions | Marco, from Remy's examples |
 | Nova, `netlify-engineer` | Knowledge: reference `netlify.toml`/`_headers`, rate-limit rules, credits | `netlify.toml`, generated `_headers`, rate limits on the two AI routes, `check:functions` | Marco, from Nova's examples |
 | Quinn, `qa-engineer` | Knowledge: release-gate checklist, Playwright reference, approve-flow mock | 125 Vitest, 9 Playwright (phones + axe + offline), 54 SQL checks | Marco, following Quinn's gate |
-| Ada, `agent-builder` | (none this session) | No changes | Did not run |
+| Ada, `agent-builder` | Owner approvals of 2026-12-14 | Skills and knowledge aligned with the build (palette, recent sign-in, content-only path policy, wind cap, AI budget), commits `532fa34`, `aa966c8` | **Ran as a real subagent** (2 runs, 2026-12-14) |
 
 ## Defects found by the executable reviews
 1. **Contrast (Sable's rule):** the light input border measured 2.74:1, below the 3:1 non-text minimum. It is now darkened to `#7A8B7F` (commit `09c7864`).
@@ -40,3 +40,13 @@
 
 ## Commits on this branch
 `c8b7a65` decisions · `dcf67bb` database + SQL checks · `bcf7f05` app + functions · `19a40a6` PWA · `8b975ca` owner guide · `09c7864` unit tests · `30fe7ab` e2e tests · `4110bea` function check + README · plus the commit that adds this file.
+
+## Real subagent runs across the project (2026-12-13 to 2026-12-14)
+| When | Agent | What it did |
+|---|---|---|
+| 2026-12-13 | Theo, Skye, Ingrid, Juno | Step-10 interviews, run as real subagents; Ingrid and Juno reviewed the earlier answers (peer review) |
+| 2026-12-13/14 | Marco (`orchestrator`) | Consolidated decisions and built the app; it had no tool to launch other experts, so it applied their specs itself (see above) |
+| 2026-12-14 | Ada (`agent-builder`) | Two runs updating skills and knowledge; validator passed |
+| 2026-12-14 | Main session | Bug fixes after deployment: OAuth error display, server Supabase settings, role lookup key fallback, Agents-page AI error messages |
+
+Live Agents-page runs (guide §15) happen only on the deployed site and are recorded by the owner's screenshots.
