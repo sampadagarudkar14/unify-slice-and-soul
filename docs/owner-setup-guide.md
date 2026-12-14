@@ -144,3 +144,6 @@ Unify now shows the reason in red ("Sign-in did not finish: …"). You can also 
 - **Google shows "redirect_uri_mismatch"**: the **Authorized redirect URI** in Google must be exactly the Supabase Callback URL `https://<project>.supabase.co/auth/v1/callback`.
 - **"Access blocked" / "app is being tested"**: add your Google address under **Audience → Test users**.
 - **"Database error saving new user"**: re-run `supabase/migrations/20261213000100_auth_profiles.sql` only if the `on_auth_user_created` trigger is missing; otherwise check **Logs → Postgres**.
+
+## Troubleshooting: "Order not placed. Sign-in is not set up yet"
+The order Function could not read the Supabase settings. Since 2026-12-14 the Functions also accept the `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` values, and a URL pasted with a path (`/rest/v1/`). Netlify Functions only see variables that existed **when the site was last deployed**, so after any change to environment variables run **Deploys → Trigger deploy → Clear cache and deploy project**. In each variable's settings, the **Functions** scope must be ticked (or "All scopes").

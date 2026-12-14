@@ -44,7 +44,7 @@ export async function guard(
   let claims: AccessClaims;
   try {
     token = bearerToken(req);
-    claims = await verifyAccessToken(token, { supabaseUrl: config.supabaseUrl, keys: deps.keys });
+    claims = await verifyAccessToken(token, { supabaseUrl: config.supabaseUrl, keys: deps.keys, publishableKey: config.supabasePublishableKey });
   } catch (err) {
     logDenied(opts.route, err instanceof HttpError ? err.code : 'unauthorized', ip);
     throw err instanceof HttpError ? err : new HttpError(401, 'unauthorized');

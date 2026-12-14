@@ -25,15 +25,31 @@ export function safeOpenMeteoBase(value: string | undefined): string {
 }
 
 function clean(v: string | undefined): string | null {
-  const t = v?.trim();
+  const t = v?.trim().replace(/^(['"])(.*)\1$/, '$2').trim();
   return t ? t : null;
 }
 
+/**
+ * Supabase project URL, reduced to its https origin. Accepts values pasted with a path
+ * (for example ".../rest/v1/") and rejects anything that is not plain https.
+ */
+export function normalizeSupabaseUrl(value: string | null): string | null {
+  if (!value) return null;
+  try {
+    const u = new URL(value);
+    if (u.protocol !== 'https:' || u.username || u.password) return null;
+    return /^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(u.origin) ? u.origin : null;
+  } catch {
+    return null;
+  }
+}
+
 export function readConfig(env: Record<string, string | undefined> = process.env): ServerConfig {
-  const supabaseUrl = clean(env.SUPABASE_URL)?.replace(/\/+$/, '') ?? null;
+  // The VITE_ copies hold the same public values; they are a fallback when the server
+  // names are missing, so Functions and the browser always talk to the same project.
   return {
-    supabaseUrl: supabaseUrl && /^https:\/\/[a-z0-9.-]+$/i.test(supabaseUrl) ? supabaseUrl : null,
-    supabasePublishableKey: clean(env.SUPABASE_PUBLISHABLE_KEY),
+    supabaseUrl: normalizeSupabaseUrl(clean(env.SUPABASE_URL)) ?? normalizeSupabaseUrl(clean(env.VITE_SUPABASE_URL)),
+    supabasePublishableKey: clean(env.SUPABASE_PUBLISHABLE_KEY) ?? clean(env.VITE_SUPABASE_PUBLISHABLE_KEY),
     anthropicApiKey: clean(env.ANTHROPIC_API_KEY),
     github: {
       token: clean(env.GITHUB_TOKEN),
