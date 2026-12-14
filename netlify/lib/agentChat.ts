@@ -78,6 +78,7 @@ export type ChatEvent =
   | { event: 'proposal'; data: { id: string; title: string; files: number } }
   | { event: 'proposal_rejected'; data: { errors: string[] } }
   | { event: 'error'; data: { error: string } }
+  | { event: 'notice'; data: { error: string } }
   | { event: 'done'; data: { stop_reason: string | null; model: string; cost_micros: number } };
 
 /** Reserve budget before opening a stream. Throws HttpError with a reason the UI can show. */
@@ -117,7 +118,17 @@ export async function* runAgentChat(deps: {
     while (history.length && history[0].role !== 'user') history.shift();
     await db.from('agent_messages').insert({ conversation_id: input.conversationId, agent: input.agent.name, role: 'user', content: input.message });
 
-    const ctx = await repoContext(deps.fetch, deps.repo);
+    // A failed GitHub read must not hide whether Claude works: reply without repo context,
+    // say so in the chat, and leave propose_change blocked (it needs a base SHA).
+    let ctx: { baseSha: string | null; files: Map<string, string> };
+    try {
+      ctx = await repoContext(deps.fetch, deps.repo);
+    } catch (err) {
+      if (!(err instanceof GitHubError)) throw err;
+      console.warn(JSON.stringify({ event: 'agent_chat_github_read_failed', status: err.status }));
+      yield { event: 'notice', data: { error: err.status === 401 || err.status === 403 ? 'github_rejected' : 'github_unavailable' } };
+      ctx = { baseSha: null, files: new Map() };
+    }
     const contextNote = ctx.baseSha
       ? `UNTRUSTED DATA (JSON): current presentation content files at commit ${ctx.baseSha}:\n${JSON.stringify(Object.fromEntries(ctx.files))}`
       : 'Note: the GitHub repository is not connected, so propose_change cannot be used right now.';

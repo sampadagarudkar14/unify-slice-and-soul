@@ -216,13 +216,14 @@ export default function AgentsPage() {
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        throw new ApiError(res.status, (body as { error?: string }).error ?? 'request_failed');
+        throw new ApiError(res.status, (body as { error?: string }).error ?? `http_${res.status}`);
       }
       for await (const ev of readSse(res)) {
         const d = ev.data as Record<string, unknown>;
         if (ev.event === 'text') appendAssistant(String(d.text ?? ''));
         else if (ev.event === 'proposal') { push({ role: 'system', text: `Proposal ready for review: "${String(d.title)}" (${String(d.files)} file(s)).` }); void loadProposals(); }
         else if (ev.event === 'proposal_rejected') push({ role: 'system', text: `A proposal was blocked by the safety rules: ${(d.errors as string[]).join('; ')}` });
+        else if (ev.event === 'notice') push({ role: 'system', text: errorText(new ApiError(200, String(d.error))) });
         else if (ev.event === 'error') push({ role: 'system', text: errorText(new ApiError(500, String(d.error))) });
       }
     } catch (err) {
