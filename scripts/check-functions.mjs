@@ -17,7 +17,7 @@ const expected = {
   'agent-approve.mts': [503],
   'agent-deploy-status.mts': [503],
 };
-for (const k of ['SUPABASE_URL', 'SUPABASE_PUBLISHABLE_KEY', 'ANTHROPIC_API_KEY', 'GITHUB_TOKEN']) delete process.env[k];
+for (const k of ['SUPABASE_URL', 'SUPABASE_PUBLISHABLE_KEY', 'ANTHROPIC_API_KEY', 'ANTHROPIC_BASE_URL', 'NETLIFY_AI_GATEWAY_KEY', 'NETLIFY_AI_GATEWAY_URL', 'GITHUB_TOKEN']) delete process.env[k];
 let failed = 0;
 for (const file of readdirSync(join(root, 'netlify/functions')).filter((f) => f.endsWith('.mts')).sort()) {
   const outfile = join(out, file.replace('.mts', '.mjs'));
