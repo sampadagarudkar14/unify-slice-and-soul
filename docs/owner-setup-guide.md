@@ -136,3 +136,11 @@ At this point Unify works **without any paid AI**: menu, offline menu, ordering,
 - Supabase Free projects **pause after about 7 days without activity**. Open the site, or restore the project from the dashboard, before a demo.
 
 Sources: https://supabase.com/docs/guides/auth/social-login/auth-google, https://supabase.com/docs/guides/auth/redirect-urls, https://supabase.com/docs/guides/getting-started/api-keys, https://supabase.com/docs/guides/auth/signing-keys, https://docs.netlify.com/build/environment-variables/overview/, https://docs.netlify.com/build/environment-variables/secrets-controller/, https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens, https://platform.claude.com/docs/en/api/rate-limits; `docs/decisions.md`, `.claude/skills/supabase-auth/SKILL.md`, `.claude/skills/netlify-serverless-patterns/SKILL.md`, `.claude/skills/github-commit-flow/SKILL.md`
+
+## Troubleshooting: Google sign-in returns to the sign-in page
+Unify now shows the reason in red ("Sign-in did not finish: …"). You can also see it in Supabase under **Logs → Auth**.
+- **"Unable to exchange external code"**: the Client ID or Client secret in Supabase is wrong. In Google Cloud, open **Clients → Unify web**, click **Add secret**, and paste the new secret and the full Client ID (ending in `.apps.googleusercontent.com`) into Supabase **Authentication → Sign In / Providers → Google**. Save.
+- **"Error getting user email from external provider"**: add the `openid`, `userinfo.email` and `userinfo.profile` scopes under Google Auth Platform **Data access**.
+- **Google shows "redirect_uri_mismatch"**: the **Authorized redirect URI** in Google must be exactly the Supabase Callback URL `https://<project>.supabase.co/auth/v1/callback`.
+- **"Access blocked" / "app is being tested"**: add your Google address under **Audience → Test users**.
+- **"Database error saving new user"**: re-run `supabase/migrations/20261213000100_auth_profiles.sql` only if the `on_auth_user_created` trigger is missing; otherwise check **Logs → Postgres**.

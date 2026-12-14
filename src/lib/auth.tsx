@@ -10,6 +10,8 @@ export interface Profile { id: string; display_name: string | null; role: 'user'
 interface AuthState {
   configured: boolean;
   loading: boolean;
+  /** Error returned by Supabase/Google after an OAuth redirect or code exchange, shown to the user. */
+  authError: string | null;
   session: Session | null;
   profile: Profile | null;
   isSuperAdmin: boolean;
@@ -18,9 +20,23 @@ interface AuthState {
 }
 
 const AuthContext = createContext<AuthState>({
-  configured: false, loading: false, session: null, profile: null, isSuperAdmin: false,
+  configured: false, loading: false, authError: null, session: null, profile: null, isSuperAdmin: false,
   refreshProfile: async () => {}, signOut: async () => {},
 });
+
+/** Reads and removes OAuth error parameters (query or hash) that Supabase adds to the redirect URL. */
+export function takeOAuthErrorFromUrl(): string | null {
+  const url = new URL(window.location.href);
+  const hash = new URLSearchParams(url.hash.replace(/^#/, ''));
+  const get = (k: string) => url.searchParams.get(k) ?? hash.get(k);
+  const error = get('error');
+  if (!error) return null;
+  const description = get('error_description') ?? get('error_code') ?? error;
+  for (const k of ['error', 'error_code', 'error_description']) { url.searchParams.delete(k); hash.delete(k); }
+  const h = hash.toString();
+  window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${h ? `#${h}` : ''}`);
+  return description.replace(/\+/g, ' ').slice(0, 300);
+}
 
 /** Sign-out hygiene (Juno): purge runtime caches and user-scoped storage. */
 export async function purgeUserData(): Promise<void> {
@@ -34,6 +50,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(isSupabaseConfigured);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   const loadProfile = useCallback(async (s: Session | null) => {
     if (!s) { setProfile(null); return; }
@@ -45,7 +62,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!isSupabaseConfigured) return;
     let unsub: (() => void) | undefined;
+    const urlError = takeOAuthErrorFromUrl();
+    if (urlError) setAuthError(urlError);
     getSupabase().then(async (sb) => {
+      // initialize() finishes the PKCE code exchange (detectSessionInUrl) and reports its error.
+      const init = await sb.auth.initialize();
+      if (init.error && !urlError) setAuthError(init.error.message);
       const { data } = await sb.auth.getSession();
       setSession(data.session);
       await loadProfile(data.session).catch(() => setProfile(null));
@@ -72,7 +94,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value: AuthState = {
-    configured: isSupabaseConfigured, loading, session, profile,
+    configured: isSupabaseConfigured, loading, authError, session, profile,
     isSuperAdmin: profile?.role === 'super_admin',
     refreshProfile: () => loadProfile(session), signOut,
   };
