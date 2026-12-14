@@ -1,11 +1,13 @@
 // Turns an Open-Meteo forecast response into a small, Claude-friendly delivery signal.
-// Node 22 built-ins only. ALL thresholds are PROPOSED (docs/01-open-meteo-weather-api.md §4.1, §4.3)
-// and must be tuned with real Slice & Soul delivery data and approved by the owner.
+// Node 22 built-ins only. Thresholds come from docs/01-open-meteo-weather-api.md §4.1, §4.3;
+// DR-20 (owner, 2026-12-13): wet +5, severe +15, hazard +20; wind-only delays capped at +5 min;
+// no scooter-specific warnings (pauseScooters removed). Mirrors netlify/lib/weather.ts.
 
 export const PROPOSED_THRESHOLDS = Object.freeze({
   windowHours: 2,            // look at the next 2 hourly entries
   wetPrecipProbability: 60,  // % -> "wet"
-  severeGustMph: 30,         // gusts -> "severe" (scooter/bike riders)
+  gustMph: 30,               // gusts -> "windy": adds at most windOnlyBufferMin, never raises the condition
+  windOnlyBufferMin: 5,      // DR-20 wind-only cap
   hotApparentF: 88,          // feels-like -> cold drinks / gelato
   coolApparentF: 60,         // feels-like -> soups / calzones (rare in Boca Raton)
   bufferMinutes: { normal: 0, wet: 5, severe: 15, hazard: 20 },
@@ -48,7 +50,7 @@ function addHours(localIso, hours) {
 
 function unknown(reason) {
   // Weather must never block ordering: unknown means no buffer and no weather promo.
-  return { condition: 'unknown', etaBufferMin: 0, menuMood: null, suggestion: null, reasons: [reason], hours: [], attribution: ATTRIBUTION, source: 'open-meteo' };
+  return { condition: 'unknown', etaBufferMin: 0, windy: false, menuMood: null, suggestion: null, reasons: [reason], hours: [], attribution: ATTRIBUTION, source: 'open-meteo' };
 }
 
 /**
@@ -84,12 +86,13 @@ export function deliverySignal(forecast, nowLocal, thresholds = PROPOSED_THRESHO
   }));
 
   let wetFromPrecip = false;
+  let windy = false;
   for (const x of hours) {
     if (HAZARD_CODES.has(x.code)) raise('hazard', `${x.time}: WMO ${x.code} (fog or thunderstorm)`);
     else if (SEVERE_CODES.has(x.code)) { raise('severe', `${x.time}: WMO ${x.code} (heavy rain)`); wetFromPrecip = true; }
     else if (WET_CODES.has(x.code)) { raise('wet', `${x.time}: WMO ${x.code} (drizzle/light rain)`); wetFromPrecip = true; }
     if (x.precipProbability >= thresholds.wetPrecipProbability) { raise('wet', `${x.time}: rain chance ${x.precipProbability}%`); wetFromPrecip = true; }
-    if (x.gustMph >= thresholds.severeGustMph) raise('severe', `${x.time}: gusts ${x.gustMph} mph`);
+    if (x.gustMph >= thresholds.gustMph) { windy = true; reasons.push(`${x.time}: gusts ${x.gustMph} mph (capped at +${thresholds.windOnlyBufferMin} min)`); }
   }
 
   const maxFeels = Math.max(...hours.map((x) => x.feelsLikeF));
@@ -102,8 +105,8 @@ export function deliverySignal(forecast, nowLocal, thresholds = PROPOSED_THRESHO
 
   return {
     condition,
-    etaBufferMin: thresholds.bufferMinutes[condition],
-    pauseScooters: condition === 'hazard',
+    etaBufferMin: windy ? Math.max(thresholds.bufferMinutes[condition], thresholds.windOnlyBufferMin) : thresholds.bufferMinutes[condition],
+    windy,
     menuMood,
     suggestion,
     reasons,

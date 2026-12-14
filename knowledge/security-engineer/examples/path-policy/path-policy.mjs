@@ -5,6 +5,11 @@
 // (DR-10 in docs/decisions.md): allow-list + deny-list + traversal checks
 // + size limits + secret-pattern scan. The server must run it twice:
 // when a proposal is created and again at Approve time.
+//
+// SUPERSEDED allow-list (DR-26, C-22): the owner approved CONTENT ONLY, i.e. `.md`/`.json`
+// text files under src/content/, enforced in netlify/lib/pathPolicy.ts and in the database
+// (public.proposal_path_ok), re-checked at Approve. This file is kept as a teaching example
+// of the method (normalisation, deny-wins, limits, secret scan); do not copy its allow-list.
 
 import { posix } from 'node:path';
 

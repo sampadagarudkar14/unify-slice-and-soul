@@ -23,11 +23,12 @@ test('midday 2026-12-13: calm, no buffer, mild mood', () => {
   assert.deepEqual(s.hours.map((x) => x.time), ['2026-12-13T13:00', '2026-12-13T14:00']);
 });
 
-test('evening 2026-12-13: real gusts of 34-36.9 mph make it severe (+15 min)', () => {
+test('evening 2026-12-13: real gusts of 34-36.9 mph are wind-only, capped at +5 min (DR-20)', () => {
   const s = deliverySignal(forecast, '2026-12-13T18:00');
-  assert.equal(s.condition, 'severe');
-  assert.equal(s.etaBufferMin, 15);
-  assert.equal(s.pauseScooters, false);
+  assert.equal(s.condition, 'normal');
+  assert.equal(s.windy, true);
+  assert.equal(s.etaBufferMin, 5);
+  assert.equal('pauseScooters' in s, false);
   assert.ok(s.reasons.some((r) => r.includes('gusts 36.9 mph')));
   assert.equal(s.menuMood, 'mild'); // windy but dry: no comfort-food push
 });
@@ -41,9 +42,11 @@ test('morning 2026-12-14: drizzle (WMO 51) gives wet (+5) and a comfort-food sug
   assert.equal(s.hours[1].precipInch, 0.016); // 0.40 mm converted to inch
 });
 
-test('drizzle plus strong gusts: the worse condition wins', () => {
+test('drizzle plus strong gusts: wet (+5); wind adds nothing beyond its cap', () => {
   const s = deliverySignal(forecast, '2026-12-14T03:00');
-  assert.equal(s.condition, 'severe');
+  assert.equal(s.condition, 'wet');
+  assert.equal(s.windy, true);
+  assert.equal(s.etaBufferMin, 5);
   assert.equal(s.menuMood, 'cozy');
   assert.equal(s.reasons.length, 3);
 });
@@ -77,11 +80,21 @@ function synthetic({ code = 1, gust = 5, feels = 75, prob = 0, units = {} } = {}
   };
 }
 
-test('synthetic: thunderstorm is a hazard (+20, pause scooters)', () => {
+test('synthetic: thunderstorm is a hazard (+20), no scooter flag', () => {
   const s = deliverySignal(synthetic({ code: 95 }), '2026-07-01T16:30');
   assert.equal(s.condition, 'hazard');
   assert.equal(s.etaBufferMin, 20);
-  assert.equal(s.pauseScooters, true);
+  assert.equal('pauseScooters' in s, false);
+});
+
+test('synthetic: wind alone never adds more than +5 min, even at 80 mph (DR-20)', () => {
+  const s = deliverySignal(synthetic({ gust: 80 }), '2026-07-01T16:30');
+  assert.equal(s.condition, 'normal');
+  assert.equal(s.etaBufferMin, 5);
+});
+
+test('synthetic: hazard plus wind keeps the hazard buffer (+20)', () => {
+  assert.equal(deliverySignal(synthetic({ code: 95, gust: 50 }), '2026-07-01T16:30').etaBufferMin, 20);
 });
 
 test('synthetic: heat (feels like 95 F) suggests cold drinks', () => {
@@ -92,9 +105,10 @@ test('synthetic: 60% rain chance alone is wet', () => {
   assert.equal(deliverySignal(synthetic({ prob: 60 }), '2026-07-01T16:30').condition, 'wet');
 });
 
-test('synthetic: km/h and Celsius are converted (50 km/h ~ 31 mph -> severe; 10 C -> cool)', () => {
+test('synthetic: km/h and Celsius are converted (50 km/h ~ 31 mph -> windy +5; 10 C -> cool)', () => {
   const s = deliverySignal(synthetic({ gust: 50, feels: 10, units: { wind_gusts_10m: 'km/h', apparent_temperature: '°C' } }), '2026-07-01T16:30');
-  assert.equal(s.condition, 'severe');
+  assert.equal(s.windy, true);
+  assert.equal(s.etaBufferMin, 5);
   assert.equal(s.menuMood, 'cool');
 });
 

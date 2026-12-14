@@ -53,7 +53,7 @@ The figures in this example are illustrative answers, not decisions; prices come
 ## Routing table (who owns which kind of decision)
 | Kind of decision | Owner expert | Typical reviewers |
 |---|---|---|
-| Money, plans, subscriptions, credits | `netlify-engineer` (Netlify), `security-engineer` (Anthropic spend) | Marco checks DR-02/DR-13 |
+| Money, plans, subscriptions, credits | `netlify-engineer` (Netlify), `security-engineer` (Anthropic spend) | Marco checks DR-02/DR-27/DR-28 |
 | Secrets, roles, `super_admin`, path lists, Approve flow | `security-engineer` | `supabase-auth-engineer`, `agent-console-engineer` |
 | Models per feature | `agent-console-engineer` (Agents page), `personalization-analytics-engineer` (customer features) | `security-engineer` (cost) |
 | Stack, folder layout, data model | `software-architect` | everyone affected |

@@ -8,7 +8,7 @@ Read this folder before answering. Prefer it over memory, and cite the source li
 | `docs/github-tokens-rulesets-push-protection.md` | Anything about `GITHUB_TOKEN`, commits from the Agents page, branch rules, or secrets reaching the repo. |
 | `docs/netlify-secrets-and-rate-limiting.md` | New environment variable or secret, a new Netlify Function that needs a rate limit, or a build that failed secret scanning. |
 | `docs/anthropic-spend-limits-and-prompt-injection.md` | Any Claude call: budgets, 400/429 handling, and how untrusted text may reach the model. |
-| `examples/path-policy/` | Reviewing or changing the allow/deny list for agent proposals (DR-10). Run the tests after any change. |
+| `examples/path-policy/` | The method for checking agent proposals (teaching example). The **approved rule is DR-26, content only** (`src/content/**` `.md`/`.json`), implemented in `netlify/lib/pathPolicy.ts`; read `secure-by-design/path-policy.md`. Run the tests after any change. |
 | `examples/threat-model-approve-flow.md` | Template for a new threat model; the reference model for the Approve flow. |
 | `examples/README.md` | How to run the examples, and the last recorded result. |
 

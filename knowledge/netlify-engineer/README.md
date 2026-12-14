@@ -11,4 +11,4 @@ Read this folder before answering and prefer it over memory. It condenses `docs/
 | `docs/netlify-credits-and-rate-limits.md` | Anything that triggers a production deploy (15 credits; Free = 300/month, so at most 20 deploys) and choosing the 2 code-based rate-limit rules allowed on Free. |
 | `examples/README.md` | Tested reference `netlify.toml` + `_headers`, and a Function config with `rateLimit` and a fail-closed env guard. |
 
-Binding decisions: Netlify Free plan, no purchases (DR-02); Approve commits to `main` and triggers a production deploy, Deploy Previews off (DR-05); secrets only as Netlify secret values entered by the owner (DR-06, DR-07); no application code until the owner asks the orchestrator to build (DR-13).
+Binding decisions: Netlify Free plan, no purchases (DR-02); Approve commits to `main` and triggers a production deploy, Deploy Previews off (DR-05); secrets only as Netlify secret values entered by the owner (DR-06, DR-07); the build is authorized (DR-14, supersedes DR-13); recommendations are buffered JSON and only Agents-page chat streams (C-13); the Supabase secret key is not used in Functions (DR-03).

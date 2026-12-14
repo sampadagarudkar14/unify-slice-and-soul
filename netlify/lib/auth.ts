@@ -2,7 +2,7 @@
 // JWKS (asymmetric signing keys), never /auth/v1/user per request.
 // Checks: signature, alg allow-list, exp/nbf, issuer = SUPABASE_URL/auth/v1, aud = authenticated,
 // role = authenticated, sub present, not an anonymous session.
-import { createRemoteJWKSet, jwtVerify, type JWTPayload, type JWTVerifyGetKey } from 'jose';
+import { createRemoteJWKSet, decodeJwt, decodeProtectedHeader, jwtVerify, type JWTPayload, type JWTVerifyGetKey } from 'jose';
 import { HttpError } from './http';
 
 export interface AccessClaims extends JWTPayload {
@@ -34,12 +34,43 @@ export function bearerToken(req: Request): string {
   return m[1];
 }
 
+/**
+ * Projects still on the legacy shared JWT secret sign with HS256, which cannot be checked
+ * locally without the secret. Those tokens are verified by Supabase Auth itself
+ * (GET /auth/v1/user), then the same claim checks run on the decoded payload.
+ */
+async function verifyLegacyWithSupabase(
+  token: string,
+  opts: { supabaseUrl: string; publishableKey: string; fetchImpl?: typeof fetch },
+): Promise<JWTPayload> {
+  const res = await (opts.fetchImpl ?? fetch)(`${opts.supabaseUrl}/auth/v1/user`, {
+    headers: { apikey: opts.publishableKey, authorization: `Bearer ${token}` },
+    signal: AbortSignal.timeout(4000),
+  });
+  if (!res.ok) throw new Error('rejected');
+  const user = (await res.json()) as { id?: string };
+  const payload = decodeJwt(token);
+  if (!user.id || user.id !== payload.sub) throw new Error('mismatch');
+  const now = Math.floor(Date.now() / 1000);
+  if (payload.iss !== `${opts.supabaseUrl}/auth/v1`) throw new Error('issuer');
+  const aud = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
+  if (!aud.includes('authenticated')) throw new Error('audience');
+  if (typeof payload.exp !== 'number' || payload.exp + 30 < now) throw new Error('expired');
+  return payload;
+}
+
 export async function verifyAccessToken(
   token: string,
-  opts: { supabaseUrl: string; keys?: JWTVerifyGetKey },
+  opts: { supabaseUrl: string; keys?: JWTVerifyGetKey; publishableKey?: string; fetchImpl?: typeof fetch },
 ): Promise<AccessClaims> {
   let payload: JWTPayload;
+  let alg: string | undefined;
+  try { alg = decodeProtectedHeader(token).alg; } catch { throw new HttpError(401, 'unauthorized'); }
   try {
+    if (alg === 'HS256') {
+      if (!opts.publishableKey) throw new Error('no_key');
+      payload = await verifyLegacyWithSupabase(token, { supabaseUrl: opts.supabaseUrl, publishableKey: opts.publishableKey, fetchImpl: opts.fetchImpl });
+    } else
     ({ payload } = await jwtVerify(token, opts.keys ?? remoteJwks(opts.supabaseUrl), {
       issuer: `${opts.supabaseUrl}/auth/v1`,
       audience: 'authenticated',

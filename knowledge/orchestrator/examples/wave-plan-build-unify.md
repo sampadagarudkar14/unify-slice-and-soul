@@ -1,6 +1,6 @@
 # Worked example 1: wave plan for "build Unify" (guide step 12)
 
-> This is the plan Marco would run **when the owner says "build"**. Today nothing is built (DR-13). The task graph is machine-checked: `wave-scheduler/unify-build-tasks.json` + `wave-scheduler/wave-scheduler.test.mjs` compute exactly the waves below (see `README.md` for the run).
+> This is the plan Marco would run **when the owner says "build"**. The owner has since authorized the build (DR-14, supersedes DR-13); `docs/agent-contributions.md` records how it actually ran. The task graph is machine-checked: `wave-scheduler/unify-build-tasks.json` + `wave-scheduler/wave-scheduler.test.mjs` compute exactly the waves below (see `README.md` for the run).
 
 ## 0. Before wave 1 (Marco alone, no experts)
 1. Restate the goal: an installable Unify PWA on Netlify with Supabase sign-in, Open-Meteo weather, personalised recommendations and the super-admin Agents page.

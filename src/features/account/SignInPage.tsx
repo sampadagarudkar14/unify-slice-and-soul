@@ -11,7 +11,7 @@ function safeNext(search: string): string {
 }
 
 export default function SignInPage() {
-  const { configured, session } = useAuth();
+  const { configured, session, authError } = useAuth();
   const { search, navigate } = useRouter();
   const [mode, setMode] = useState<'sign-in' | 'sign-up' | 'reset'>('sign-in');
   const [email, setEmail] = useState('');
@@ -81,6 +81,7 @@ export default function SignInPage() {
             {mode === 'sign-up' && <div id="pw-hint" className="field-hint">At least 8 characters.</div>}
           </div>
         )}
+        {authError && !msg && <p className="field-error" role="alert">Sign-in did not finish: {authError}</p>}
         {msg && <p className={msg.kind === 'error' ? 'field-error' : 'notice'} role={msg.kind === 'error' ? 'alert' : 'status'}>{msg.text}</p>}
         <button className="btn btn-block" disabled={busy} aria-busy={busy}>{busy ? 'Please wait…' : title}</button>
       </form>

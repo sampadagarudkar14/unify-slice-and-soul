@@ -1,57 +1,55 @@
-# Slice & Soul tokens with contrast ratios (PROPOSED)
+# Slice & Soul tokens with contrast ratios (DR-15: forest green, cream, gold)
 
-Ratios computed with the WCAG 2.x relative-luminance formula (https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) on 2026-12-13. Re-check every new pair the same way before use. Thresholds: 4.5:1 normal text, 3:1 large text and UI boundaries.
+Values copied from `src/styles/tokens.css` (the source of truth). Ratios computed with the WCAG 2.x relative-luminance formula (https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) on 2026-12-14, the same way `tests/unit/tokens-pwa.test.ts` computes them. Thresholds: 4.5:1 normal text, 3:1 large text and UI boundaries. If a value here disagrees with `tokens.css`, the CSS and its test win; update this file.
 
-## Light palette
-| Token | Hex | Name |
-|---|---|---|
-| `--color-bg` | `#FBF4EA` | Crust cream |
-| `--color-surface` | `#FFFFFF` | Mozzarella white |
-| `--color-surface-alt` | `#F3E6D3` | Dough |
-| `--color-text` | `#221C18` | Charcoal |
-| `--color-text-muted` | `#5C524B` | Ash |
-| `--color-brand` | `#9E3B26` | Brick |
-| `--color-brand-strong` | `#7F2C1B` | Deep brick |
-| `--color-tomato` | `#C8402B` | Tomato |
-| `--color-accent` | `#2F6B3A` | Basil |
-| `--color-ember` | `#E39B3B` | Ember |
-| `--color-danger` | `#B3261E` | Error red |
+## Primitives
+| Primitive | Light | Dark | Name / use |
+|---|---|---|---|
+| `bg` | `#FAF6EC` | `#0F1A14` | Cream / deep forest background |
+| `surface` | `#FFFFFF` | `#17251D` | Cards, forms, glass fallback |
+| `surface-2` | `#F2EBDA` | `#1F3127` | Deeper cream / grouped sections |
+| `text` | `#14241B` | `#F3EEDF` | Near-black forest / cream text |
+| `text-secondary` | `#46584C` | `#C5CCB9` | Secondary text |
+| `brand` | `#1E5631` | `#9BD3A8` | Forest green (light: buttons + links; dark: links) |
+| `brand-strong` | `#143D22` | — | Pressed (light) |
+| `on-brand` | `#FFFFFF` | — | Label on forest green |
+| `button` / `on-button` | — | `#2E7D46` / `#FFFFFF` | Button fill on dark |
+| `gold` | `#C9A227` | `#E3C766` | Gold fill / decoration |
+| `gold-text` | `#7A5C00` | `#E3C766` | Gold used as text |
+| `on-gold` | `#14241B` | `#14241B` | Text on gold fill |
+| `danger` | `#A1261B` | `#FFB4A9` | Errors |
+| `focus` | `#0B57D0` | `#8AB4F8` | Focus ring |
+| `border` | `#7A8B7F` | `#6F8577` | Input borders |
+| `glass-tint` | `rgb(250 246 236 / 0.88)` | `rgb(23 37 29 / 0.88)` | Glass background |
 
-## Measured pairs (light)
+## Measured pairs, light
 | Foreground on background | Ratio | Allowed for |
 |---|---|---|
-| Charcoal on crust | 15.42 | All text |
-| Charcoal on white | 16.84 | All text |
-| Charcoal on dough | 13.69 | All text |
-| Ash on crust | 6.96 | All text |
-| Ash on white | 7.60 | All text |
-| Ash on dough | 6.18 | All text |
-| Brick on crust | 6.19 | Text, links |
-| Brick on white | 6.76 | Text, links |
-| Brick on dough | 5.49 | Text, links |
-| White on brick | 6.76 | Primary button label |
-| White on deep brick | 9.22 | Pressed button label |
-| Crust on deep brick | 8.44 | Text |
-| White on tomato / tomato on white | 4.97 | Text (just above 4.5; avoid small sizes) |
-| Basil on crust | 5.85 | Text, success |
-| White on basil | 6.39 | Button label |
-| Error red on crust | 5.99 | Error text |
-| Error red on white | 6.54 | Error text |
-| Ember on crust | **2.13** | **Fails.** Decoration only, never text or a required boundary |
-| Ember on charcoal | 7.23 | Text on dark |
+| text on bg / surface / surface-2 | 14.99 / 16.18 / 13.61 | All text |
+| text-secondary on bg / surface / surface-2 | 7.05 / 7.61 / 6.40 | All text |
+| brand on bg / surface / surface-2 | 8.01 / 8.64 / 7.27 | Text, links |
+| on-brand on brand | 8.64 | Primary button label |
+| on-brand on brand-strong | 12.21 | Pressed button label |
+| gold-text on bg | 5.79 | Gold text |
+| on-gold on gold | 6.69 | Gold button label |
+| danger on bg / surface-2 | 6.93 / 6.29 | Error text |
+| border on bg / surface | 3.34 / 3.60 | Input boundary (UI, 3:1) |
+| focus on bg | 5.92 | Focus ring (UI) |
+| gold on bg | **2.24** | **Fails.** Decoration or fill only, never text or a required boundary |
+| text on glass over pure black / pure white | 11.42 / 15.13 | Text on glass |
 
-## Dark palette (draft, verify before shipping)
-| Token | Hex |
-|---|---|
-| `--color-bg` | `#16120F` |
-| `--color-text` | `#F7EFE4` |
-| `--color-text-muted` | `#BFB3A8` |
-| `--color-ember` (accent text) | `#F0B261` |
+## Measured pairs, dark
+| Foreground on background | Ratio | Allowed for |
+|---|---|---|
+| text on bg / surface / surface-2 | 15.37 / 13.73 / 11.86 | All text |
+| text-secondary on bg / surface / surface-2 | 10.79 / 9.64 / 8.33 | All text |
+| brand on bg / surface / surface-2 | 10.42 / 9.31 / 8.04 | Links |
+| on-button on button | 5.07 | Button label |
+| gold-text on bg | 10.72 | Gold text |
+| on-gold on gold | 9.73 | Gold button label |
+| danger on bg / surface-2 | 10.49 / 8.09 | Error text |
+| border on bg / surface | 4.50 / 4.02 | Input boundary |
+| focus on bg | 8.46 | Focus ring |
+| text on glass over pure black / pure white | 14.40 / 9.47 | Text on glass |
 
-| Pair | Ratio |
-|---|---|
-| Cream text on dark bg | 16.34 |
-| Muted on dark bg | 9.07 |
-| Ember on dark bg | 9.97 |
-
-Brand red and basil on the dark background have not been measured yet; Sable picks lighter variants and records their ratios here.
+Dark `brand` (`#9BD3A8`) is a link colour; white on it would fail, so dark buttons use `button` `#2E7D46` (5.07:1, the tightest passing pair; do not lighten it).

@@ -8,13 +8,13 @@ Source: `docs/07-architecture.md`, `docs/decisions.md` and `docs/12-decisions-ri
 | DR-01 | Open-Meteo for non-commercial academic prototyping; CC BY 4.0 credit on every weather screen | DECIDED |
 | DR-02 | Netlify **Free** plan; no subscriptions; watch credits (15 per production deploy) | DECIDED |
 | DR-03 | Supabase Auth: email/password + Google; `profiles.role` default `user`; exactly one `super_admin`; publishable key in the browser; secret key never used in the app | DECIDED + guide step 11 |
-| DR-04 | Supabase Free; custom SMTP before real users (SMTP provider OPEN) | ADOPTED |
+| DR-04 | Supabase Free; built-in email (~2/hour) for academic testing; custom SMTP only before real customers (no open provider decision) | DECIDED (owner) 2026-12-14 |
 | DR-05 | Approve on the Agents page **commits straight to `main`**; Netlify redeploys; Deploy Previews off; branch + PR is the documented upgrade path | ADOPTED (guide) |
 | DR-06 | Fine-grained token: one repo, Contents R/W, 90 days, no Workflows; Netlify secret `GITHUB_TOKEN` | ADOPTED |
-| DR-07 | Claude key in a separate Anthropic workspace with a low spend limit (amount OPEN) | ADOPTED |
+| DR-07, DR-27 | Claude key in a separate Anthropic workspace; $5/month limit and daily caps approved; paid AI off until billing is approved | DECIDED (owner) 2026-12-14 |
 | DR-09 | 13 agents; models in `docs/agent-brains.md` | ADOPTED |
-| DR-10 | Agent path allow-list + deny-list (`docs/09` §3.3), owner to confirm | ADOPTED |
-| DR-13 | This stage: no application code, no subscriptions | DECIDED |
+| DR-10, DR-26 | Agents may change only `.md`/`.json` under `src/content/`; deny-list wins | DECIDED (owner) 2026-12-13 |
+| DR-13 | ~~No application code~~: superseded by DR-14 (build authorized) | SUPERSEDED |
 
 ## Proposed architecture (from `docs/07-architecture.md`)
 - **Shape:** static installable PWA on the Netlify CDN; privileged logic in Netlify Functions under `/api/*`; Supabase Auth + Postgres with RLS as the authorization boundary; Open-Meteo cached in Netlify Blobs; Claude only from functions.

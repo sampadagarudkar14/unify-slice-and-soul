@@ -42,11 +42,12 @@ Variable table, WMO codes and the ETA buffer table: see [reference.md](reference
 - Free limits: < 10,000 calls/day, 5,000/hour, 600/minute. Netlify shares IPs, so we may be limited earlier; caching is mandatory, not optional.
 
 ## What the function returns
-A small, normalised object. Raw JSON never reaches the UI or Claude:
+`GET /api/weather` (DR-19): anonymous, read-only, accepts **no coordinates** (store location only: Boca Raton prototype location, DR-16). It returns a small, normalised object (`WeatherSignal` in `netlify/lib/weather.ts`; abridged). Raw JSON never reaches the UI or Claude:
 ```json
-{ "condition": "wet", "etaBufferMin": 10, "promoMood": "cozy",
+{ "condition": "wet", "etaBufferMin": 5, "windy": false, "promoMood": "cozy",
   "feelsLikeF": 68, "fetchedAt": "2026-12-13T17:00:00Z",
-  "stale": false, "source": "open-meteo" }
+  "stale": false, "source": "open-meteo",
+  "attribution": { "text": "Weather data by Open-Meteo.com", "href": "https://open-meteo.com/" } }
 ```
 `condition` is one of `normal | wet | severe | hazard | unknown`.
 
@@ -61,6 +62,6 @@ A small, normalised object. Raw JSON never reaches the UI or Claude:
 - `precipitation_probability` comes from ~27 km ensemble models; treat it as a hint.
 - Hail codes 96/99 come only from some models.
 - No severe-weather alert feed is included; do not claim to give storm warnings.
-- ETA buffers and the weather→promo mapping are **ASSUMPTIONS** until the owner approves them (DR-11).
+- ETA buffers follow DR-20 (wet +5, severe +15, hazard +20, wind-only capped at +5, no scooter warnings); the weather→menu-mood mapping is DR-36 (DECIDED (owner) 2026-12-14).
 
-Sources: https://open-meteo.com/en/docs, https://open-meteo.com/en/terms, https://open-meteo.com/en/licence, https://open-meteo.com/en/pricing, https://github.com/open-meteo/open-meteo; `docs/01-open-meteo-weather-api.md`, `docs/decisions.md` (DR-01)
+Sources: https://open-meteo.com/en/docs, https://open-meteo.com/en/terms, https://open-meteo.com/en/licence, https://open-meteo.com/en/pricing, https://github.com/open-meteo/open-meteo; `docs/01-open-meteo-weather-api.md`, `docs/decisions.md` (DR-01, DR-16, DR-19, DR-20, DR-36), `netlify/lib/weather.ts`

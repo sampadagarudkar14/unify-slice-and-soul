@@ -26,7 +26,7 @@ Also: https://supabase.com/docs/guides/auth/rate-limits (retrieved 2026-12-13, p
 - **IP forwarding** (`Sb-Forwarded-For`) lets a server rate-limit by the end user's IP; it requires a **secret** key and must be enabled explicitly. Unify does not plan to call Auth from functions, so this is not needed (and DR-03 keeps the secret key out of the app).
 
 ## Unify application (PROPOSED)
-- Keep "Confirm email" **on** for real users and set up custom SMTP first (DR-04: the SMTP provider is an OPEN owner decision). The professor's directory guide turns confirmation off for classroom testing only (see `professor-directory-login-guides.md`); never ship that setting.
+- Keep "Confirm email" **on** for real users and set up custom SMTP first. DR-04 (DECIDED (owner) 2026-12-14): academic testing uses the built-in email; custom SMTP is set up only before real customers, so no provider decision is open now. The professor's directory guide turns confirmation off for classroom testing only (see `professor-directory-login-guides.md`); never ship that setting.
 - Set the Site URL to the production Netlify address and list exact redirect URLs, so reset links never point at `localhost:3000`.
 - Use the browser client (`@supabase/supabase-js`, implicit flow by default) for the static PWA.
 - Map 429 codes to friendly messages ("Too many attempts, try again in a few minutes").

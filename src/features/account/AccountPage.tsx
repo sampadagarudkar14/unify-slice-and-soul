@@ -8,7 +8,7 @@ import { Link, useRouter } from '../../lib/router';
 interface Loyalty { available: number; pending: number; rules: { reward_points: number; reward_cents: number; points_per_dollar: number } }
 
 export default function AccountPage() {
-  const { configured, loading, session, profile, isSuperAdmin, signOut, refreshProfile } = useAuth();
+  const { configured, loading, authError, session, profile, isSuperAdmin, signOut, refreshProfile } = useAuth();
   const { navigate } = useRouter();
   const [loyalty, setLoyalty] = useState<Loyalty | null>(null);
   const [name, setName] = useState('');
@@ -26,6 +26,7 @@ export default function AccountPage() {
     return (
       <section className="stack">
         <h1 tabIndex={-1}>Account</h1>
+        {authError && <p className="field-error" role="alert">Sign-in did not finish: {authError}</p>}
         <p>Sign in to order for pickup, see your order history and collect rewards.</p>
         <p><Link to="/sign-in" className="btn">Sign in or create an account</Link></p>
       </section>

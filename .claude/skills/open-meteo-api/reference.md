@@ -47,19 +47,23 @@ Daily summary (staffing hints): `precipitation_sum`, `precipitation_probability_
 
 The exact intensity label for each code (for example 61 vs 63 vs 65) is on the official docs page; copy it from there when writing UI text. The ETA table below treats 51–55, 61 and 80 as light and 63, 65, 81, 82 as moderate-to-heavy, as `docs/01` does.
 
-## ETA buffer table (PROPOSED; thresholds are ASSUMPTIONS for the owner to approve)
-| Next 1–2 h | `condition` | Buffer |
+## ETA buffer table (DR-20; as built in `netlify/lib/weather.ts`)
+Worst case over the next 2 hours. Wind cap and "no scooter warnings" DECIDED by the owner; other thresholds ADOPTED from Skye.
+| Next 2 h | `condition` | Buffer |
 |---|---|---|
-| Codes 0–3, wind < 20 mph | `normal` | +0 min |
-| Codes 51–55, 61, 80, or probability ≥ 60% | `wet` | +5–10 min |
-| Codes 63, 65, 81, 82, or gusts ≥ 30 mph | `severe` | +10–20 min, show banner |
-| Codes 95–99, 45, 48, or visibility < 1 km | `hazard` | +20 min or pause scooter delivery; alert manager |
+| Codes 0–3 | `normal` | +0 min |
+| Codes 51–55, 61, 80, or probability ≥ 60% | `wet` | +5 min |
+| Codes 63, 65, 81, 82 | `severe` | +15 min |
+| Codes 95–99, 45, 48 | `hazard` | +20 min |
+| Gusts ≥ 30 mph (any condition) | sets `windy`, never raises `condition` | at least +5, **capped at +5 when wind is the only cause** |
+| Forecast missing or failed | `unknown` | +0 (weather never blocks ordering) |
+No scooter-specific warnings or pause flags (`pauseScooters` removed, C-20).
 
-## Menu mood ideas (PROPOSED)
-- Feels-like ≥ 88 °F: cold drinks, salads, gelato add-on.
-- Rainy or stormy: "cozy night in" comfort bundle.
-- Mild and clear: pickup or patio promotion.
-- ≤ 60 °F: soups, calzones.
+## Menu mood (DR-36, DECIDED (owner) 2026-12-14)
+- Rain or hazard → "cozy" (comfort bundle).
+- Feels-like ≥ 88 °F → "hot" (cold drinks, salads, gelato add-on).
+- Feels-like ≤ 60 °F → "cool" (soups, calzones).
+- Otherwise → "mild" (pickup or patio). Suggestions only, never price changes.
 Show the Open-Meteo credit next to any weather-driven card. Keep suggestions helpful, never pressuring.
 
 ## Free-API limits and terms (https://open-meteo.com/en/terms)
