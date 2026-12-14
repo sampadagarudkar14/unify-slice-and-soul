@@ -1,5 +1,7 @@
 # 07 — Recommended Architecture: Static PWA + Netlify Functions + Supabase + Claude
 
+> **Superseded notes (2026-12-13, orchestrator):** Superseded in part by `docs/decisions.md`: roles (**DR-03**, C-01), no secret key (**DR-03**, C-02), publishable key names (C-03), Approve commits to `main` with no Deploy Preview (**DR-05**), store-only weather endpoint (**DR-19**, C-12), synchronous recommendations (C-13), folder `netlify/lib/` (not `functions/_shared`). The built app follows `README.md` and `docs/decisions.md`.
+
 > Research topic 7 · Retrieved **2026-12-13** · Status: research only (no application code; snippets are illustrative)
 > Labels: **VERIFIED FACT** = confirmed in official docs on the retrieval date (Netlify facts are sourced in `03-netlify-platform.md`) · **PROPOSED** = design suggestion for owner review · **Not verified** = not confirmed in this document (check the topic-specific research doc)
 
@@ -7,7 +9,7 @@
 
 **PROPOSED.** Unify should be a **static, installable PWA** built with **Vite**, with a lightweight UI framework (React or Svelte; see §3.7). Netlify's CDN serves it. All privileged logic lives in **Netlify Functions** under `/api/*`.
 
-- **Supabase** provides authentication and Postgres. Row-Level Security (RLS) is the authorisation boundary, so the browser talks to Supabase directly with the anon key for safe reads and its own rows.
+- **Supabase** provides authentication and Postgres. Row-Level Security (RLS) is the authorisation boundary, so the browser talks to Supabase directly with the publishable key for safe reads and its own rows.
 - **Functions** handle anything that needs a secret or cross-user writes: Claude, GitHub, the service-role key, and order pricing.
 - **Weather** comes from Open-Meteo and is cached in Netlify Blobs.
 - **Agent Console:** an admin asks for a change, and Claude (in a background function) produces a proposal with a unified diff, stored in `agent_proposals`. A super admin reviews the proposal and its Deploy Preview, then approves. A function then commits through the GitHub REST API, and Netlify redeploys automatically from Git.
@@ -17,7 +19,7 @@ Every step is written to an append-only `audit_log`.
 ## 2. Design principles & verified constraints
 
 ### 2.1 Principles (PROPOSED)
-1. **Secrets never reach the browser.** Only the Supabase URL and anon key are public.
+1. **Secrets never reach the browser.** Only the Supabase URL and publishable key are public.
 2. **RLS first.** Every table has RLS enabled. Functions use the service role only where a policy can't express the rule.
 3. **Server is source of truth for money.** Order totals and loyalty points are computed server-side from `menu_items`, never taken from the client.
 4. **Human-in-the-loop for code.** Claude can only *propose*. Only a `super_admin` can approve, and approval is a separate request with re-authentication.
@@ -74,7 +76,7 @@ flowchart LR
 
   PWA -->|HTML/JS/CSS| CDN
   PWA -->|login| Auth
-  PWA -->|anon key + JWT, RLS reads| DB
+  PWA -->|publishable key + JWT, RLS reads| DB
   PWA -->|Bearer JWT| Fn
   F1 & F2 & F4 & F5 & F6 -->|service role| DB
   F2 & F4 --> Claude
@@ -104,7 +106,7 @@ flowchart LR
 6. Claude may only recommend item IDs that exist. The server validates this with structured output or a tool schema before showing items.
 
 **C. Weather fetch and cache**
-1. `GET /api/weather?lat&lon`: the function rounds coordinates to about 0.1° and reads `weather-cache/<lat>_<lon>` from Blobs (eventual consistency is fine).
+1. `GET /api/weather` (no coordinates; store location from config, DR-19): the function reads `weather/<store-id>` from Blobs (eventual consistency is fine).
 2. If the entry is fresh (less than 30 min old, stored in metadata), it returns it. Otherwise it fetches Open-Meteo, writes `setJSON` with `fetchedAt`, and returns. If Open-Meteo fails, it serves the stale value with a flag.
 3. Optional: a scheduled function `@hourly` warms the shop-location key. It can't fire on previews.
 
@@ -151,7 +153,7 @@ The exact GitHub endpoints (contents vs Git Data API, merge-PR) are **Not verifi
 
 | Table | Key columns | RLS intent |
 |---|---|---|
-| `profiles` | `id uuid PK = auth.users.id`, `display_name`, `phone`, `role text check in ('customer','staff','admin','super_admin') default 'customer'`, `marketing_opt_in`, `created_at` | User reads/updates own row **except `role`**; staff+ read; only super_admin changes role (via function) |
+| `profiles` | `id uuid PK = auth.users.id`, `display_name`, `phone`, `role text check in ('user','super_admin') default 'user'` (DR-03), `marketing_opt_in`, `created_at` | User reads/updates own row **except `role`**; staff+ read; only super_admin changes role (via function) |
 | `menu_items` | `id uuid PK`, `slug unique`, `name`, `description`, `category`, `price_cents int`, `is_available bool`, `tags text[]` (veg, spicy…), `allergens text[]`, `image_path`, `updated_at` | Public `select` where available; admin+ write |
 | `orders` | `id uuid PK`, `user_id → profiles`, `status`, `fulfilment ('pickup','delivery')`, `subtotal_cents`, `discount_cents`, `total_cents`, `notes`, `created_at`, `updated_at` | Owner reads own; staff+ read/update status; insert **only via function** |
 | `order_items` | `id`, `order_id → orders`, `menu_item_id → menu_items`, `qty int check > 0`, `unit_price_cents` (snapshot), `modifiers jsonb` | Readable if parent order readable; insert via function |
@@ -166,7 +168,7 @@ Helper (PROPOSED): a `security definer` SQL function `is_role(min_role)` for pol
 | Secret / config | Location | Exposed to browser? |
 |---|---|---|
 | `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Netlify env (build) → `VITE_` vars in client bundle | Yes (public by design, protected by RLS) |
-| `SUPABASE_SERVICE_ROLE_KEY` | Netlify env, **Contains secret values**, scope Functions (Pro) | **Never** |
+| ~~`SUPABASE_SERVICE_ROLE_KEY`~~ (not used, DR-03) | Netlify env, **Contains secret values**, scope Functions (Pro) | **Never** |
 | `ANTHROPIC_API_KEY` | Netlify env, secret, Functions | **Never** |
 | `GITHUB_TOKEN` (fine-grained, 1 repo) | Netlify env, secret, Functions; production context only | **Never** |
 | `GITHUB_OWNER`, `GITHUB_REPO`, `GITHUB_BASE_BRANCH` | Netlify env (non-secret) | No |
@@ -182,7 +184,7 @@ unify-slice-and-soul/
 ├─ src/
 │  ├─ main.tsx  app/          # routes, layout, auth guard
 │  ├─ features/               # menu/, cart/, orders/, loyalty/, recommend/, weather/, admin/agent-console/
-│  ├─ lib/                    # supabaseClient.ts (anon only), api.ts (fetch /api/*), sse.ts
+│  ├─ lib/                    # supabaseClient.ts (publishable key only), api.ts (fetch /api/*), sse.ts
 │  ├─ content/                # agent-editable copy & config (allow-listed)
 │  └─ styles/                 # agent-editable theme (allow-listed)
 ├─ netlify/

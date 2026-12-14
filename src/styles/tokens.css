@@ -1,0 +1,116 @@
+/*
+ * Unify / Slice & Soul design tokens (Sable, DR-15): forest green, cream and gold.
+ * Every text/background pair is contrast-tested in tests/unit/tokens-contrast.test.ts
+ * (WCAG 2.2 AA: 4.5:1 text, 3:1 UI), including text on the glass tint over pure black
+ * and pure white backdrops. Primitive names are unique so the test can read them.
+ * Liquid Glass is Apple's native material; on the web we approximate it with a tint +
+ * backdrop-filter, and fall back to solid surfaces.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Light primitives */
+  --ss-light-bg: #FAF6EC;            /* cream */
+  --ss-light-surface: #FFFFFF;
+  --ss-light-surface-2: #F2EBDA;     /* deeper cream */
+  --ss-light-text: #14241B;          /* near-black forest */
+  --ss-light-text-secondary: #46584C;
+  --ss-light-brand: #1E5631;         /* forest green: buttons, links */
+  --ss-light-brand-strong: #143D22;  /* pressed */
+  --ss-light-on-brand: #FFFFFF;
+  --ss-light-gold: #C9A227;          /* decoration and gold buttons with dark text */
+  --ss-light-gold-text: #7A5C00;     /* gold used as text on cream */
+  --ss-light-on-gold: #14241B;
+  --ss-light-danger: #A1261B;
+  --ss-light-focus: #0B57D0;
+  --ss-light-border: #7A8B7F;        /* >= 3:1 on cream for input borders (tested) */
+  --ss-light-glass-tint: rgb(250 246 236 / 0.88);
+
+  /* Dark primitives */
+  --ss-dark-bg: #0F1A14;
+  --ss-dark-surface: #17251D;
+  --ss-dark-surface-2: #1F3127;
+  --ss-dark-text: #F3EEDF;
+  --ss-dark-text-secondary: #C5CCB9;
+  --ss-dark-brand: #9BD3A8;          /* links on dark */
+  --ss-dark-button: #2E7D46;         /* button fill on dark */
+  --ss-dark-on-button: #FFFFFF;
+  --ss-dark-gold: #E3C766;
+  --ss-dark-gold-text: #E3C766;
+  --ss-dark-on-gold: #14241B;
+  --ss-dark-danger: #FFB4A9;
+  --ss-dark-focus: #8AB4F8;
+  --ss-dark-border: #6F8577;
+  --ss-dark-glass-tint: rgb(23 37 29 / 0.88);
+
+  /* Semantic tokens (light default) */
+  --color-bg: var(--ss-light-bg);
+  --color-surface: var(--ss-light-surface);
+  --color-surface-2: var(--ss-light-surface-2);
+  --color-text: var(--ss-light-text);
+  --color-text-secondary: var(--ss-light-text-secondary);
+  --color-brand: var(--ss-light-brand);
+  --color-brand-strong: var(--ss-light-brand-strong);
+  --color-button: var(--ss-light-brand);
+  --color-on-button: var(--ss-light-on-brand);
+  --color-gold: var(--ss-light-gold);
+  --color-gold-text: var(--ss-light-gold-text);
+  --color-on-gold: var(--ss-light-on-gold);
+  --color-danger: var(--ss-light-danger);
+  --color-focus: var(--ss-light-focus);
+  --color-border: var(--ss-light-border);
+  --color-glass-tint: var(--ss-light-glass-tint);
+  --color-glass-fallback: var(--ss-light-surface);
+  --color-glass-border: rgb(20 36 27 / 0.14);
+
+  --glass-blur: 20px;
+  --glass-saturate: 160%;
+
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-caption: 0.8125rem;
+  --text-body: 1rem;
+  --text-callout: 1.0625rem;
+  --text-title3: 1.25rem;
+  --text-title2: 1.375rem;
+  --text-title1: 1.75rem;
+  --text-large: 2.125rem;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px;
+  --radius-control: 12px; --radius-card: 16px; --radius-sheet: 24px; --radius-pill: 999px;
+  --target-min: 44px;
+  --shadow-card: 0 1px 2px rgb(20 36 27 / 0.08), 0 4px 16px rgb(20 36 27 / 0.06);
+  --motion: 200ms ease-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--ss-dark-bg);
+    --color-surface: var(--ss-dark-surface);
+    --color-surface-2: var(--ss-dark-surface-2);
+    --color-text: var(--ss-dark-text);
+    --color-text-secondary: var(--ss-dark-text-secondary);
+    --color-brand: var(--ss-dark-brand);
+    --color-brand-strong: var(--ss-dark-brand);
+    --color-button: var(--ss-dark-button);
+    --color-on-button: var(--ss-dark-on-button);
+    --color-gold: var(--ss-dark-gold);
+    --color-gold-text: var(--ss-dark-gold-text);
+    --color-on-gold: var(--ss-dark-on-gold);
+    --color-danger: var(--ss-dark-danger);
+    --color-focus: var(--ss-dark-focus);
+    --color-border: var(--ss-dark-border);
+    --color-glass-tint: var(--ss-dark-glass-tint);
+    --color-glass-fallback: var(--ss-dark-surface);
+    --color-glass-border: rgb(243 238 223 / 0.16);
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-text-secondary: var(--color-text);
+    --color-glass-border: var(--color-text);
+    --color-border: var(--color-text);
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "version": "2026-12-13",
+  "currency": "USD",
+  "store": {
+    "name": "Slice & Soul (prototype location)",
+    "city": "Boca Raton, FL",
+    "prototype": true,
+    "note": "Demonstration location for an academic prototype. Not a real store."
+  },
+  "categories": [
+    { "id": "pizza", "name": "Pizza" },
+    { "id": "sides", "name": "Sides" },
+    { "id": "salads", "name": "Salads" },
+    { "id": "desserts", "name": "Desserts" },
+    { "id": "drinks", "name": "Drinks" }
+  ],
+  "items": [
+    { "id": "margherita", "name": "Margherita", "description": "San Marzano tomato, fresh mozzarella, basil, olive oil.", "category": "pizza", "priceCents": 1400, "tags": ["vegetarian", "classic"], "allergens": ["gluten", "dairy"], "moods": ["mild", "cozy"] },
+    { "id": "pepperoni", "name": "Pepperoni", "description": "Cup-and-char pepperoni, mozzarella, oregano.", "category": "pizza", "priceCents": 1600, "tags": ["classic", "popular"], "allergens": ["gluten", "dairy"], "moods": ["cozy", "mild"] },
+    { "id": "soul-supreme", "name": "Soul Supreme", "description": "Sausage, peppers, red onion, mushrooms, olives.", "category": "pizza", "priceCents": 1900, "tags": ["signature"], "allergens": ["gluten", "dairy"], "moods": ["cozy"] },
+    { "id": "garden-verde", "name": "Garden Verde", "description": "Pesto base, zucchini, spinach, cherry tomatoes, ricotta.", "category": "pizza", "priceCents": 1700, "tags": ["vegetarian"], "allergens": ["gluten", "dairy", "tree-nuts"], "moods": ["hot", "mild"] },
+    { "id": "spicy-honey", "name": "Spicy Honey", "description": "Soppressata, chili honey, mozzarella, parmesan.", "category": "pizza", "priceCents": 1800, "tags": ["spicy", "signature"], "allergens": ["gluten", "dairy"], "moods": ["cool", "cozy"] },
+    { "id": "vegan-marinara", "name": "Vegan Marinara", "description": "Tomato, garlic, oregano, olive oil. No cheese.", "category": "pizza", "priceCents": 1200, "tags": ["vegan", "vegetarian"], "allergens": ["gluten"], "moods": ["mild", "hot"] },
+    { "id": "garlic-knots", "name": "Garlic Knots", "description": "Six knots, garlic butter, parmesan, marinara dip.", "category": "sides", "priceCents": 600, "tags": ["vegetarian", "popular"], "allergens": ["gluten", "dairy"], "moods": ["cozy", "cool"] },
+    { "id": "wings", "name": "Oven Wings", "description": "Eight wood-oven wings, lemon pepper or buffalo.", "category": "sides", "priceCents": 1100, "tags": ["spicy"], "allergens": [], "moods": ["cozy"] },
+    { "id": "minestrone", "name": "Minestrone Cup", "description": "Vegetable and bean soup with ditalini.", "category": "sides", "priceCents": 650, "tags": ["vegetarian"], "allergens": ["gluten", "celery"], "moods": ["cool", "cozy"] },
+    { "id": "caesar", "name": "Caesar Salad", "description": "Romaine, parmesan, croutons, classic dressing.", "category": "salads", "priceCents": 900, "tags": [], "allergens": ["gluten", "dairy", "egg", "fish"], "moods": ["hot", "mild"] },
+    { "id": "citrus-arugula", "name": "Citrus Arugula", "description": "Arugula, orange, fennel, shaved parmesan, lemon.", "category": "salads", "priceCents": 950, "tags": ["vegetarian"], "allergens": ["dairy"], "moods": ["hot"] },
+    { "id": "tiramisu", "name": "Tiramisu", "description": "Espresso-soaked ladyfingers, mascarpone, cocoa.", "category": "desserts", "priceCents": 750, "tags": ["vegetarian"], "allergens": ["gluten", "dairy", "egg"], "moods": ["cozy", "mild"] },
+    { "id": "lemon-gelato", "name": "Lemon Gelato", "description": "Two scoops of house-made lemon gelato.", "category": "desserts", "priceCents": 550, "tags": ["vegetarian"], "allergens": ["dairy"], "moods": ["hot"] },
+    { "id": "iced-tea", "name": "Basil Iced Tea", "description": "Fresh-brewed black tea with basil and lemon.", "category": "drinks", "priceCents": 350, "tags": ["vegan", "vegetarian"], "allergens": [], "moods": ["hot", "mild"] },
+    { "id": "sparkling-water", "name": "Sparkling Water", "description": "Chilled 500 ml bottle.", "category": "drinks", "priceCents": 300, "tags": ["vegan", "vegetarian"], "allergens": [], "moods": ["hot", "mild", "cool", "cozy"] },
+    { "id": "hot-cocoa", "name": "Hot Cocoa", "description": "Dark chocolate cocoa with whipped cream.", "category": "drinks", "priceCents": 400, "tags": ["vegetarian"], "allergens": ["dairy"], "moods": ["cool", "cozy"] }
+  ]
+}

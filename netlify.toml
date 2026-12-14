@@ -1,0 +1,25 @@
+# Unify on Netlify Free (DR-02). No secrets in this file: it is committed, and
+# variables declared here are not visible to functions. Secrets are entered by the
+# owner in the Netlify UI (see docs/owner-setup-guide.md).
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Security headers for static files are generated into dist/_headers by
+# scripts/postbuild.mjs (CSP needs the exact Supabase host, DR-38).
+# Functions set their own headers on each Response.
+
+# SPA fallback. Real files (sw.js, menu.json, manifest, assets) and functions with
+# config.path are served first, so this rule never catches /sw.js or /api/*.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

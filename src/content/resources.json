@@ -1,0 +1,54 @@
+{
+  "intro": "Official documentation used to build Unify, and where to find the source code.",
+  "repository": {
+    "label": "Unify source code on GitHub",
+    "href": "https://github.com/sampadagarudkar14/unify-slice-and-soul"
+  },
+  "groups": [
+    {
+      "title": "Platform",
+      "links": [
+        { "label": "Netlify Functions", "href": "https://docs.netlify.com/build/functions/overview/" },
+        { "label": "Netlify environment variables and secrets", "href": "https://docs.netlify.com/build/environment-variables/overview/" },
+        { "label": "Netlify Blobs", "href": "https://docs.netlify.com/build/data-and-storage/netlify-blobs/" },
+        { "label": "Netlify pricing and credits", "href": "https://www.netlify.com/pricing/" }
+      ]
+    },
+    {
+      "title": "Sign-in and data",
+      "links": [
+        { "label": "Supabase Auth", "href": "https://supabase.com/docs/guides/auth" },
+        { "label": "Supabase Login with Google", "href": "https://supabase.com/docs/guides/auth/social-login/auth-google" },
+        { "label": "Supabase Row Level Security", "href": "https://supabase.com/docs/guides/database/postgres/row-level-security" },
+        { "label": "Supabase API keys", "href": "https://supabase.com/docs/guides/getting-started/api-keys" }
+      ]
+    },
+    {
+      "title": "Weather",
+      "links": [
+        { "label": "Open-Meteo forecast API", "href": "https://open-meteo.com/en/docs" },
+        { "label": "Open-Meteo terms (non-commercial use, CC BY 4.0)", "href": "https://open-meteo.com/en/terms" }
+      ]
+    },
+    {
+      "title": "AI and code changes",
+      "links": [
+        { "label": "Claude API: Messages", "href": "https://platform.claude.com/docs/en/api/messages/create" },
+        { "label": "Claude models overview", "href": "https://platform.claude.com/docs/en/models/overview" },
+        { "label": "Claude Code subagents", "href": "https://code.claude.com/docs/en/sub-agents" },
+        { "label": "GitHub Git database API", "href": "https://docs.github.com/en/rest/git" },
+        { "label": "GitHub fine-grained personal access tokens", "href": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" }
+      ]
+    },
+    {
+      "title": "Apps, design and accessibility",
+      "links": [
+        { "label": "MDN: Progressive web apps", "href": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps" },
+        { "label": "Apple Human Interface Guidelines", "href": "https://developer.apple.com/design/human-interface-guidelines/" },
+        { "label": "WCAG 2.2", "href": "https://www.w3.org/TR/WCAG22/" },
+        { "label": "Vite", "href": "https://vite.dev/guide/" },
+        { "label": "React", "href": "https://react.dev/" }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # 03 — Netlify Platform: Deploys, Functions, Env Vars, Blobs, Limits
 
+> **Superseded notes (2026-12-13, orchestrator):** Superseded by **DR-02/DR-28** (Free plan, no purchases), **DR-05** (Approve commits to `main`; no PR or Deploy Preview flow; Deploy Previews off), **DR-03** (no `SUPABASE_SERVICE_ROLE_KEY`/secret key; `SUPABASE_PUBLISHABLE_KEY` instead of `SUPABASE_ANON_KEY`), and **C-14** (counters live in Postgres, Blobs only cache weather).
+
 > Research topic 3 · Retrieved **2026-12-13** · Status: research only (no application code)
 > Labels: **VERIFIED FACT** = read in official Netlify docs/pricing on the retrieval date · **PROPOSED** = our design suggestion · **Not verified** = could not be confirmed from an official source
 > Docs tip (VERIFIED FACT): every docs.netlify.com page has a Markdown version if you append `.md` to its URL ([Functions overview](https://docs.netlify.com/build/functions/overview/)).

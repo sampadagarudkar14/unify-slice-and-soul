@@ -1,5 +1,7 @@
 # 12 — Consolidated Architecture Recommendations, Risks, Decisions and Next Steps
 
+> **Superseded notes (2026-12-13, orchestrator):** **Historical synthesis.** Its recommendations D1 (buy Open-Meteo), D2 (Personal/Pro), D3 (Supabase Pro), D5 (branch + PR), D6 (Pull requests permission), D8 (`user_roles`) and D15 (5–6 agents) were **not adopted**. The binding answers are in `docs/decisions.md` (DR-01…DR-39), which wins wherever this file differs.
+
 > Synthesis of docs 00–11 · Compiled **2026-12-13** · Research stage only. No application code and no agent team have been created yet.
 > Labels: **VERIFIED FACT** (cited in the topic doc) · **PROPOSED** · **ASSUMPTION**
 

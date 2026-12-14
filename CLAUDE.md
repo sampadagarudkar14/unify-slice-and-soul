@@ -17,4 +17,4 @@ Unify is an AI-powered, installable PWA for the pizza business Slice & Soul, dep
 4. Server-side authorization on every Netlify Function. Only the `super_admin` role can use the Agents page.
 5. Show Open-Meteo attribution wherever weather data is shown. Free use is for non-commercial academic prototyping only.
 6. Owner decisions are never made silently. List them under "Decisions for you".
-7. Current stage: the team is built and the agent interviews are next. **Do not start application implementation until the owner asks the orchestrator to build.**
+7. Current stage: **the application is built and approved for deployment** (DR-14, 2026-12-14). Follow `docs/decisions.md`. Paid AI stays disabled until the owner explicitly approves billing (DR-27). Agent-proposed changes are limited to presentation content in `src/content/` and reach `main` only after super_admin approval (DR-05, DR-26).

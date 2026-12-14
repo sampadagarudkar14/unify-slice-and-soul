@@ -1,5 +1,7 @@
 # 09 — Security (research)
 
+> **Superseded notes (2026-12-13, orchestrator):** Superseded by **DR-03** (no `SUPABASE_SECRET_KEY`; role in `profiles.role`, not `user_roles`), **DR-05** (commit to `main` with safeguards, not branch + PR), **DR-06** (no Pull requests permission), **DR-32** (no `NETLIFY_API_TOKEN`), **DR-31** (`audit_log` without HMAC chain in v1) and **DR-26** (allow-list narrowed to `src/content/**/*.md|json`).
+
 > Stage: RESEARCH ONLY. No application code. Snippets are illustrative.
 > Retrieval date for all sources: 2026-12-13.
 > Labels: **VERIFIED FACT** = confirmed in official docs (linked inline). **PROPOSED** = recommendation for Unify. **Not verified** = could not be confirmed.

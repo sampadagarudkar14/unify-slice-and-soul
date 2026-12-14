@@ -1,5 +1,7 @@
 # 10 — Accessibility, Mobile Responsiveness, Performance, Testing and Retention Analytics for Unify
 
+> **Superseded notes (2026-12-13, orchestrator):** CI note: there are no Deploy Previews (**DR-05**); Playwright + axe run locally/CI against `vite preview`. Performance budgets PROPOSED in `docs/professor-requirements-checklist.md`.
+
 Project: **Unify** — "Connecting customers, businesses and AI." — mobile PWA for **Slice & Soul** (pizza).
 Stack assumption: static frontend on Netlify + Netlify Functions, Supabase Auth/DB, Claude API (server-side).
 Stage: RESEARCH ONLY. No application code. Snippets are illustrative.

@@ -1,0 +1,43 @@
+{
+  "name": "unify-slice-and-soul",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Unify: AI-powered PWA for Slice & Soul. Connecting Customers, Businesses and AI.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "prebuild": "node scripts/build-agent-manifest.mjs",
+    "build": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.functions.json --noEmit && vite build && node scripts/postbuild.mjs",
+    "dev": "node scripts/build-agent-manifest.mjs && vite",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "node scripts/build-agent-manifest.mjs && tsc -p tsconfig.json --noEmit && tsc -p tsconfig.functions.json --noEmit",
+    "test": "node scripts/build-agent-manifest.mjs && vitest run",
+    "test:sql": "bash tests/sql/run.sh",
+    "test:e2e": "node tests/e2e/run-e2e.mjs",
+    "seed": "node scripts/generate-seed.mjs",
+    "validate:team": "python3 scripts/validate-team.py",
+    "check:functions": "node scripts/build-agent-manifest.mjs && node scripts/check-functions.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@netlify/blobs": "^11.1.13",
+    "@supabase/supabase-js": "^2.120.0",
+    "jose": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^7.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

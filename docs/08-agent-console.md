@@ -1,5 +1,7 @@
 # 08 — Live Agent Console (research)
 
+> **Superseded notes (2026-12-13, orchestrator):** Superseded by **DR-05** (commit to `main`, not a branch/PR), **DR-31** (`audit_log`, not `audit_events`), **DR-32** (deploy status from `/version.json`, no Netlify PAT), **DR-26** (presentation content only), **DR-25** (max two approvals per day) and **DR-23** (recent sign-in check).
+
 > Stage: RESEARCH ONLY. No application code. Snippets are illustrative.
 > Retrieval date for all sources: 2026-12-13.
 > Labels: **VERIFIED FACT** = confirmed in official docs (linked inline). **PROPOSED** = our design recommendation. **Not verified** = could not be confirmed in official docs.
