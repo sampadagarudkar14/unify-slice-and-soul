@@ -88,7 +88,20 @@ Never add `SUPABASE_SECRET_KEY`, a service-role key or a Netlify API token: Unif
 
 At this point Unify works **without any paid AI**: menu, offline menu, ordering, order history, rewards, rule-based recommendations, weather-aware pickup times and the Business dashboard.
 
-## Part E. Claude API with a hard budget (LATER: skip until you approve billing)
+## Part E (zero-cost route). Claude through Netlify AI Gateway
+Netlify AI Gateway (available on the Free plan) gives Netlify Functions a Claude key automatically and bills usage from your **300 free monthly Netlify credits** ($1 of model usage = 180 credits). No Anthropic account, card or credit purchase is needed. Unify's code already uses the official Anthropic SDK, which picks up the Gateway's `ANTHROPIC_BASE_URL`; no code change is needed. Source: https://docs.netlify.com/build/ai-gateway/overview/
+1. Netlify → **Usage**: check how many credits are left this month. Keep at least 60 for one demo (chat ≈ 5–25 credits per turn, plus 15 for the redeploy). On the Free plan, running out pauses the site until the next month; it is never charged.
+2. **Project configuration → Environment variables:** **delete `ANTHROPIC_API_KEY`** and make sure `ANTHROPIC_BASE_URL` is not set. Netlify only injects its Gateway key when you have not set your own.
+3. Team settings: AI features must **not** be disabled.
+4. Lower the AI budgets so the Gateway cannot drain your credits, in Supabase **SQL Editor** (customers keep rule-based recommendations; the Agents page gets $0.30/day ≈ 54 credits):
+   ```sql
+   update public.app_settings
+      set user_daily_ai_micros = 0, admin_daily_ai_micros = 300000, global_daily_ai_micros = 300000,
+          ai_enabled = true, agents_enabled = true, approve_enabled = true, updated_at = now();
+   ```
+5. **Deploys → Trigger deploy → Deploy project** (the Gateway needs a production deploy).
+
+## Part E (paid route). Claude API with a hard budget (LATER: skip until you approve billing)
 **Do not do this part yet.** Paid AI stays **off** until you explicitly approve billing (DR-27). The app is fully usable without it. The approved safeguards are already enforced by the database: a **$5/month** Anthropic workspace limit (set in step 2); in the app at most **$0.60/day** in total, **$0.02/day** per customer and **$0.50/day** for the Agents page.
 1. Go to https://platform.claude.com/ (Anthropic Console). Create a **workspace** named `unify-prototype`.
 2. In that workspace, open **Limits** and set a **spend limit of $5 per month** (or less).

@@ -182,9 +182,26 @@ export async function* runAgentChat(deps: {
     }
     yield { event: 'done', data: { stop_reason: final.stop_reason, model, cost_micros: costMicros } };
   } catch (err) {
-    const status = (err as { status?: number })?.status;
-    yield { event: 'error', data: { error: status === 429 ? 'ai_rate_limited' : status === 529 ? 'ai_overloaded' : 'agent_failed' } };
+    yield { event: 'error', data: { error: chatErrorCode(err) } };
   }
+}
+
+/**
+ * Maps a provider error to a code the page can explain. Billing and key problems (400 with a
+ * billing message, 401, 403) were previously reported as a generic failure. Logs only the status
+ * and error type, never the message body, prompt or key.
+ */
+export function chatErrorCode(err: unknown): string {
+  const e = err as { status?: number; error?: { error?: { type?: string; message?: string } }; message?: string };
+  const status = e?.status;
+  const type = e?.error?.error?.type;
+  const text = `${e?.error?.error?.message ?? ''} ${e?.message ?? ''}`;
+  console.warn(JSON.stringify({ event: 'agent_chat_error', status: status ?? null, type: type ?? null }));
+  if (status === 429) return 'ai_rate_limited';
+  if (status === 529) return 'ai_overloaded';
+  if (status === 401 || status === 403) return 'ai_key_rejected';
+  if (status === 400 && /credit|billing|balance/i.test(text)) return 'ai_billing';
+  return 'agent_failed';
 }
 
 export function sseStream(events: AsyncGenerator<ChatEvent>): ReadableStream<Uint8Array> {

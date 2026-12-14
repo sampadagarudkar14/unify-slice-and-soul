@@ -1,7 +1,9 @@
 # Agent Interviews: script for the owner (guide step 10)
 
 > The guide says: "Interview your experts. Ask the architect, the API expert, the security expert and the mobile expert hard questions now: they catch problems while they are still cheap to fix."
-> **The owner conducts these interviews and captures genuine screenshots.** They are required for the hand-in (guide §16). Nothing below is a recorded answer: no interview has been run yet.
+> **The owner conducts these interviews and captures genuine screenshots.** They are required for the hand-in (guide §16).
+>
+> **Record (2026-12-13):** the owner ran the four interviews in a Claude Code session, each invoking the real subagent: `software-architect` (Theo), `open-meteo-integrator` (Skye), `security-engineer` (Ingrid) and `pwa-mobile-engineer` (Juno). Ingrid and Juno also reviewed the earlier answers. Their answers fed decisions DR-14…DR-39 (`docs/decisions.md`) and the build (`docs/agent-contributions.md`). Skye's live call to Open-Meteo was blocked by the session's network, so Skye used the recorded Boca Raton fixture and said so. The screenshots are the owner's.
 
 ## Before you start
 1. **Start a new Claude Code session.** Agents created during a session may not load until the next one. At claude.ai/code click **New**, pick `sampadagarudkar14/unify-slice-and-soul`, and make sure the session is on the branch that contains `.claude/agents/` (`main` after the pull request is merged).

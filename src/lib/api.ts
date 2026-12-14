@@ -56,6 +56,11 @@ export const ERROR_TEXT: Record<string, string> = {
   request_cap: 'Daily request limit reached.',
   user_budget: 'Your daily AI budget is used up.',
   global_budget: "Today's AI budget is used up.",
+  agent_failed: 'The agent could not answer. Please try again.',
+  ai_rate_limited: 'The AI service is busy. Wait a minute and try again.',
+  ai_overloaded: 'The AI service is overloaded. Try again shortly.',
+  ai_key_rejected: 'The AI key was rejected. Check the AI setup in Netlify (owner setup guide, Part E).',
+  ai_billing: 'The AI account has no usable credit. See the owner setup guide, Part E (Netlify AI Gateway).',
 };
 
 export function errorText(err: unknown): string {

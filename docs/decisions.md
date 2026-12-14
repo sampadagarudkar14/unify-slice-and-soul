@@ -53,6 +53,7 @@
 | DR-37 | **Analytics and consent:** first-party KPIs from order data only (no third-party trackers). Personalized recommendations use order history **only after the customer opts in** (`profiles.personalize`, default off). | DECIDED (owner) 2026-12-14 | Remy |
 | DR-38 | **CSP `connect-src`:** generated at build time from `VITE_SUPABASE_URL` (exact project host), so no `*.supabase.co` wildcard. The browser never calls Open-Meteo, Anthropic or GitHub directly. Geolocation is not used (`Permissions-Policy: geolocation=()`). | PROPOSED (Ingrid, Nova) | Ingrid; resolves part of C-11 |
 | DR-39 | **Claude model per feature:** recommendations use Haiku 5.5; the Agents page uses each agent's own model alias from `docs/agent-brains.md` (opus/sonnet), mapped in `netlify/lib/models.ts`. | DECIDED (owner) 2026-12-14 | Atlas, Remy |
+| DR-40 | **AI provider route for the Agents page: Netlify AI Gateway** (Free plan). Same Claude models (`claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`), same SDK, streaming and tool use; billed in Netlify credits ($1 = 180 credits) from the free 300/month, no Anthropic credit purchase. The owner deletes their own `ANTHROPIC_API_KEY` so Netlify injects the Gateway key. Customer AI budget set to 0 (rule-based recommendations) to protect credits. Deviation: guide §13 expects an owner-entered `ANTHROPIC_API_KEY`; here Netlify supplies it. | DECIDED (owner) 2026-12-14 | Nova, Ingrid, Atlas |
 
 ## Conflicts found while building the team — resolution status (2026-12-13)
 
