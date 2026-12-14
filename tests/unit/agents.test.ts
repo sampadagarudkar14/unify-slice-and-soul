@@ -142,6 +142,16 @@ describe('agent chat (Atlas)', () => {
     expect(calls.some((c) => c.fn === 'create_proposal')).toBe(false);
     expect(calls.some((c) => c.fn === 'append_audit' && c.args.p_action === 'agent.blocked')).toBe(true);
   });
+  it('a rejected GitHub token still gives the Claude reply, with a notice, and blocks proposals', async () => {
+    const { db, calls } = fakeDb();
+    const claude = streamOf({ content: [{ type: 'text', text: 'Sure.' }, { type: 'tool_use', name: 'propose_change', input: { title: 't', rationale: '', changes: [{ path: 'src/content/home.json', operation: 'update', new_content: '{}' }] } }] });
+    const input = validateChatBody({ agent: 'netlify-engineer', conversationId: conv, message: 'hi' });
+    const badToken = (async () => new Response('{"message":"Bad credentials"}', { status: 401 })) as unknown as typeof fetch;
+    const events = await collect(runAgentChat({ db, claude, fetch: badToken, repo, input }));
+    expect(events.map((e) => e.event)).toEqual(['notice', 'text', 'proposal_rejected', 'done']);
+    expect(events[0].data).toEqual({ error: 'github_rejected' });
+    expect(calls.some((c) => c.fn === 'create_proposal')).toBe(false);
+  });
   it('model map refuses unknown aliases', () => {
     expect(resolveModel('opus')).toBe('claude-opus-5-5');
     expect(() => resolveModel('gpt')).toThrow();

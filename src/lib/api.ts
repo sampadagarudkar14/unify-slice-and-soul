@@ -53,6 +53,7 @@ export const ERROR_TEXT: Record<string, string> = {
   policy_violation: 'The proposal breaks the content-only rule and was blocked.',
   github_not_configured: 'GitHub is not connected yet (owner setup step).',
   github_rejected: 'GitHub rejected GITHUB_TOKEN (expired, wrong or missing access). Make a new token (owner setup guide, Part F).',
+  github_unavailable: 'GitHub could not be read right now, so the agent cannot propose changes. Try again shortly.',
   ai_not_configured: 'The Claude API key is not set yet (owner setup step).',
   request_cap: 'Daily request limit reached.',
   user_budget: 'Your daily AI budget is used up.',
@@ -66,5 +67,6 @@ export const ERROR_TEXT: Record<string, string> = {
 
 export function errorText(err: unknown): string {
   const code = err instanceof ApiError ? err.code : err instanceof Error ? err.message : 'request_failed';
-  return ERROR_TEXT[code] ?? 'Something went wrong. Please try again.';
+  // Unknown codes stay visible so a failure can be diagnosed (never secret: codes and status text only).
+  return ERROR_TEXT[code] ?? `Something went wrong (${String(code).slice(0, 80)}). Please try again.`;
 }
